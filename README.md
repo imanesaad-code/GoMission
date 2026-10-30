@@ -14,4 +14,4 @@ Projet universitaire réalisé par une équipe de 4 membres.
 ## Technologies
 - PHP
 - HTML / CSS / JavaScript
-- MySQL (à confirmer)
+- MySQL 
