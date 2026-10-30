@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoMission - Ordres de Mission</title>
+    <link rel="stylesheet" href="../CSS/om.css">
+</head>
+<body>
+
+    <!-- En-tête / Navigation -->
+    <header>
+        <div>
+            <img src="../image/Logo moderne Gomission bleu et anthracite.png" alt="GoMission Logo">
+        </div>
+        <div>
+            <img src="../image/avatar-jean-dupont.png" alt="Avatar Jean Dupont">
+            <div>
+                <span>Jean Dupont</span>
+                <span>(Sous-Directeur)</span>
+            </div>
+            <button type="button" aria-label="Notifications">🔔</button>
+            <a href="auth.html">Logout</a>
+        </div>
+    </header>
+
+    <!-- Contenu Principal -->
+    <main>
+        
+        <!-- Titre principal et bouton d'action -->
+        <header>
+            <h1>Ordres de Mission</h1>
+            <a href="mission-form.html">+ Créer un ordre de mission</a>
+        </header>
+
+        <!-- Barre de recherche et filtres de statut -->
+        <section>
+            <div>
+                <input type="text" placeholder="🔍 Rechercher par N° ou Employé...">
+            </div>
+            <nav>
+                <button type="button">Tous</button>
+                <button type="button">Non traité <span>3</span></button>
+                <button type="button">Signé / Accepté <span>12</span></button>
+                <button type="button">Rejeté <span>1</span></button>
+                <button type="button">Annulés</button>
+            </nav>
+        </section>
+
+        <!-- Tableau des Ordres de Mission -->
+        <section>
+            <table>
+                <thead>
+                    <tr>
+                        <th>N° Ordre</th>
+                        <th>Employé</th>
+                        <th>Destination</th>
+                        <th>Date Départ</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>#OM-2026-001</strong></td>
+                        <td>Jean Dupont</td>
+                        <td>Direction Régionale</td>
+                        <td>28/10/2026</td>
+                        <td><span>Signé / Accepté</span></td>
+                        <td>
+                            <a href="consultation.html">👁 Voir</a>
+                            <a href="validation.html">✓ Valider</a>
+                            <a href="mission-form.html">✏ Modifier</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>#OM-2026-002</strong></td>
+                        <td>Pierre Dubois</td>
+                        <td>Site de Lyon</td>
+                        <td>05/11/2026</td>
+                        <td><span>Non traité</span></td>
+                        <td>
+                            <a href="consultation.html">👁 Voir</a>
+                            <a href="validation.html">✓ Valider</a>
+                            <a href="mission-form.html">✏ Modifier</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>#OM-2026-003</strong></td>
+                        <td>Pierre Dubois</td>
+                        <td>Direction Régionale</td>
+                        <td>05/11/2026</td>
+                        <td><span>Rejeté</span></td>
+                        <td>
+                            <a href="consultation.html">👁 Voir</a>
+                            <a href="validation.html">✓ Valider</a>
+                            <a href="mission-form.html">✏ Modifier</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>#OM-2026-004</strong></td>
+                        <td>Jean Dupont</td>
+                        <td>Site de Lyon</td>
+                        <td>05/11/2026</td>
+                        <td><span>Annulé</span></td>
+                        <td>
+                            <a href="consultation.html">👁 Voir</a>
+                            <a href="validation.html">✓ Valider</a>
+                            <a href="mission-form.html">✏ Modifier</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>#OM-2026-005</strong></td>
+                        <td>Jean Dupont</td>
+                        <td>Direction Régionale</td>
+                        <td>05/11/2026</td>
+                        <td><span>Annulé</span></td>
+                        <td>
+                            <a href="consultation.html">👁 Voir</a>
+                            <a href="validation.html">✓ Valider</a>
+                            <a href="mission-form.html">✏ Modifier</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>#OM-2026-006</strong></td>
+                        <td>Pierre Dubois</td>
+                        <td>Site de Lyon</td>
+                        <td>05/11/2026</td>
+                        <td><span>Annulé</span></td>
+                        <td>
+                            <a href="consultation.html">👁 Voir</a>
+                            <a href="validation.html">✓ Valider</a>
+                            <a href="mission-form.html">✏ Modifier</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>#OM-2026-007</strong></td>
+                        <td>Pierre Dubois</td>
+                        <td>Direction Régionale</td>
+                        <td>05/11/2026</td>
+                        <td><span>Annulé</span></td>
+                        <td>
+                            <a href="consultation.html">👁 Voir</a>
+                            <a href="validation.html">✓ Valider</a>
+                            <a href="mission-form.html">✏ Modifier</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+</body>
+</html>
