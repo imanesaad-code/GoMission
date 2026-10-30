@@ -1,0 +1,279 @@
+/* ==========================================================================
+   GoMission - CSS Planification de Réunion (planification.css)
+   ========================================================================== */
+
+/* Réinitialisation de base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #f4f6f9;
+    color: #2c343e;
+    min-height: 100vh;
+}
+
+/* --------------------------------------------------------------------------
+   En-tête de Navigation (Header)
+   -------------------------------------------------------------------------- */
+body > header {
+    background-color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 40px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    margin-bottom: 30px;
+}
+
+body > header img {
+    height: 48px;
+    width: auto;
+    object-fit: contain;
+}
+
+body > header > div:last-child {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+body > header button {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    position: relative;
+}
+
+body > header button::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 6px;
+    height: 6px;
+    background-color: #ff4d4f;
+    border-radius: 50%;
+}
+
+body > header a {
+    color: #0066ff;
+    text-decoration: none;
+    border: 1px solid #0066ff;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+body > header a:hover {
+    background-color: #0066ff;
+    color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   Conteneur Principal
+   -------------------------------------------------------------------------- */
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px 40px 20px;
+}
+
+main > header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #1a1d20;
+    margin-bottom: 24px;
+}
+
+/* --------------------------------------------------------------------------
+   Mise en page du Formulaire (Grille)
+   -------------------------------------------------------------------------- */
+form > div:first-child {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: flex-start;
+}
+
+/* --------------------------------------------------------------------------
+   Style des Sections (Cartes)
+   -------------------------------------------------------------------------- */
+section {
+    background-color: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #e1e6ed;
+    padding: 24px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+section h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #1a1d20;
+}
+
+/* --------------------------------------------------------------------------
+   Champs de Formulaire (Inputs, Select, Textarea)
+   -------------------------------------------------------------------------- */
+section > div {
+    margin-bottom: 16px;
+}
+
+section label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: #2c343e;
+    margin-bottom: 8px;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="time"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #1e293b;
+    background-color: #ffffff;
+    transition: border-color 0.2s;
+}
+
+input[type="text"]:focus,
+input[type="date"]:focus,
+input[type="time"]:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #0066ff;
+    box-shadow: 0 0 0 2px rgba(0, 102, 255, 0.1);
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* Cas spécifique : Alerte conflit d'horaire */
+section:last-child > div:nth-child(2) > div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+section:last-child > div:nth-child(2) input {
+    width: 150px;
+    border-color: #f59e0b; /* Bordure orange pour l'alerte */
+}
+
+section:last-child > div:nth-child(2) span {
+    font-size: 12px;
+    color: #d97706; /* Texte orange */
+    font-weight: 500;
+}
+
+/* Cas spécifique : Boutons radio (Type Sur site / En ligne) */
+section:last-child > div:nth-child(4) > div {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-top: 8px;
+}
+
+section:last-child > div:nth-child(4) label {
+    display: flex;
+    align-items: center;
+    font-weight: 400;
+    margin-bottom: 0;
+    cursor: pointer;
+}
+
+section:last-child > div:nth-child(4) input[type="radio"] {
+    margin-right: 8px;
+    cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   Zone des Boutons d'Action
+   -------------------------------------------------------------------------- */
+form > div:last-child {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    margin-top: 32px;
+}
+
+form > div:last-child p {
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 8px;
+}
+
+form > div:last-child > div {
+    display: flex;
+    gap: 12px;
+}
+
+/* Bouton principal (Bleu) */
+form > div:last-child button[type="submit"] {
+    background-color: #0066ff;
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+form > div:last-child button[type="submit"]:hover {
+    background-color: #0052cc;
+}
+
+/* Bouton secondaire (Gris) */
+form > div:last-child button[type="button"] {
+    background-color: #e2e8f0;
+    color: #1e293b;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+form > div:last-child button[type="button"]:hover {
+    background-color: #cbd5e1;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive (Mobiles)
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+    form > div:first-child {
+        grid-template-columns: 1fr;
+    }
+    
+    section:last-child > div:nth-child(2) > div {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    section:last-child > div:nth-child(2) input {
+        width: 100%;
+    }
+}
