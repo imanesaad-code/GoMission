@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoMission - Administration & Paramètres</title>
+    <link rel="stylesheet" href="../CSS/administration.css">
+</head>
+<body>
+
+    <header>
+        <div>
+            <img src="../image/Logo moderne Gomission bleu et anthracite.png" alt="GoMission Logo">
+        </div>
+        <div>
+            <img src="../image/avatar-marc-dubois.png" alt="Avatar Marc Dubois">
+            <div>
+                <span>Marc Dubois</span>
+                <span>(Administrateur)</span>
+            </div>
+            <button type="button" aria-label="Notifications">🔔</button>
+            <a href="auth.html">Déconnexion</a>
+        </div>
+    </header>
+
+    <main>
+        
+        <header>
+            <h1>Administration & Paramètres</h1>
+        </header>
+
+        <nav>
+            <ul>
+                <li><button class="active">1. Gestion des Accès</button></li>
+                <li><button>2. Personnalisation de la plateforme</button></li>
+                <li><button>3. Services & Départements</button></li>
+                <li><button>4. Groupes de Réunion</button></li>
+            </ul>
+        </nav>
+
+        <div>
+            
+            <section>
+                <header>
+                    <h2>Utilisateurs</h2>
+                    <button type="button">+ Ajouter un Utilisateur</button>
+                </header>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Avatar</th>
+                            <th>Nom</th>
+                            <th>Email</th>
+                            <th>Rôle</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><img src="../image/avatar-jean-dupont.png" alt="Avatar Jean Dupont"></td>
+                            <td>Jean Dupont</td>
+                            <td>j.dupont@entreprise.com</td>
+                            <td>Sous-Directeur</td>
+                            <td><span>Actif</span></td>
+                            <td>
+                                <button type="button" aria-label="Éditer">✏️</button>
+                                <button type="button" aria-label="Supprimer">🗑️</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section>
+                <header>
+                    <h2>Rôles & Permissions</h2>
+                    <button type="button">Éditer les Permissions</button>
+                </header>
+                <table>
+                    <tbody>
+                        <tr>
+                            <td>Administrateur</td>
+                            <td>Mainipenmissions, tous , Administrateur</td>
+                        </tr>
+                        <tr>
+                            <td>Directeur</td>
+                            <td>Mainipenmissions .., Directeur</td>
+                        </tr>
+                        <tr>
+                            <td>Sous-Directeur</td>
+                            <td>Mainipenmissions Directeur, Sous-Directeur</td>
+                        </tr>
+                        <tr>
+                            <td>Employé</td>
+                            <td>Mainipenmissions - Employé</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section>
+                <header>
+                    <h2>Services & Départements</h2>
+                    <button type="button">+ Ajouter un Service</button>
+                </header>
+                <ul>
+                    <li>Direction</li>
+                    <li>Ressources Humaines</li>
+                    <li>Ventes</li>
+                    <li>Logistique</li>
+                </ul>
+            </section>
+
+            <section>
+                <header>
+                    <h2>Groupes de Réunion</h2>
+                    <button type="button">+ Créer un Groupe</button>
+                </header>
+                <div>
+                    <div>
+                        <h3>Groupe 'Comité de Direction'</h3>
+                        <p>5 Membres</p>
+                    </div>
+                    <div>
+                        <h3>Groupe 'Marketing'</h3>
+                        <p>12 Membres</p>
+                    </div>
+                    <div>
+                        <h3>Groupe 'Marketing'</h3>
+                        <p>12 Membres</p>
+                    </div>
+                    <div>
+                        <h3>Groupe 'Compang'</h3>
+                        <p>11 Membres</p>
+                    </div>
+                    <div>
+                        <h3>Groupe 'Logistique'</h3>
+                        <p>12 Membres</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
