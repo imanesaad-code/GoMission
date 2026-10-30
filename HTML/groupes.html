@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoMission - Groupes de Réunion</title>
+    <link rel="stylesheet" href="../css/groupes.css">
+</head>
+<body>
+
+    <!-- En-tête / Navigation -->
+    <header>
+        <div>
+            <img src="../image/Logo moderne Gomission bleu et anthracite.png" alt="GoMission Logo">
+        </div>
+        <div>
+            <img src="../image/avatar-marc-dubois.png" alt="Avatar Marc Dubois">
+            <div>
+                <span>Marc Dubois</span>
+                <span>(Administrateur)</span>
+            </div>
+            <button type="button" aria-label="Notifications">🔔</button>
+            <a href="auth.html">Déconnexion</a>
+        </div>
+    </header>
+
+    <!-- Contenu Principal -->
+    <main>
+        
+        <header>
+            <h1>Administration & Paramètres</h1>
+        </header>
+
+        <!-- Barre d'Onglets Navigation -->
+        <nav>
+            <ul>
+                <li><button type="button">1. Gestion des Accès</button></li>
+                <li><button type="button">2. Personnalisation de la plateforme</button></li>
+                <li><button type="button">3. Services & Départements</button></li>
+                <li><button type="button" class="active">4. Groupes de Réunion</button></li>
+            </ul>
+        </nav>
+
+        <!-- Contenu de l'onglet Groupes de Réunion -->
+        <div>
+            
+            <!-- Section 1 : Formulaire de création / modification de groupe -->
+            <section>
+                <header>
+                    <h2>Créer / Éditer un Groupe de Réunion</h2>
+                </header>
+                <form action="#" method="POST">
+                    <div>
+                        <label for="nom_groupe">Nom du Groupe</label>
+                        <input type="text" id="nom_groupe" name="nom_groupe" placeholder="ex: Comité de Direction, Équipe Projets IT" required>
+                    </div>
+
+                    <div>
+                        <label for="description_groupe">Description du Groupe</label>
+                        <input type="text" id="description_groupe" name="description_groupe" placeholder="ex: Membres permanents des réunions de direction hebdomadaires">
+                    </div>
+
+                    <div>
+                        <label for="membres_groupe">Sélectionner les Membres</label>
+                        <select id="membres_groupe" name="membres_groupe" multiple size="5">
+                            <option value="1">Jean-Paul (Directeur)</option>
+                            <option value="2">Jean Dupont (Sous-Directeur)</option>
+                            <option value="3">Amina Benali (Chef RH)</option>
+                            <option value="4">Karim Mansouri (Directeur IT)</option>
+                            <option value="5">Sonia Hadid (Responsable Communication)</option>
+                            <option value="6">Mourad Larbi (Chef de Projet)</option>
+                        </select>
+                        <p>Maintenez la touche Ctrl (ou Cmd sur Mac) pour sélectionner plusieurs membres.</p>
+                    </div>
+
+                    <div>
+                        <button type="submit">+ Créer le Groupe</button>
+                        <button type="reset">Annuler</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Section 2 : Liste des Groupes Existants -->
+            <section>
+                <header>
+                    <h2>Groupes Existants</h2>
+                    <span>Total : 5 Groupes</span>
+                </header>
+
+                <div>
+                    <!-- Carte Groupe 1 -->
+                    <article>
+                        <header>
+                            <h3>Groupe 'Comité de Direction'</h3>
+                            <div>
+                                <button type="button" aria-label="Éditer">✏️</button>
+                                <button type="button" aria-label="Supprimer">🗑️</button>
+                            </div>
+                        </header>
+                        <p>5 Membres</p>
+                        <ul>
+                            <li>Jean-Paul (Directeur)</li>
+                            <li>Jean Dupont (Sous-Directeur)</li>
+                            <li>Amina Benali (RH)</li>
+                            <li>+ 2 autres membres...</li>
+                        </ul>
+                    </article>
+
+                    <!-- Carte Groupe 2 -->
+                    <article>
+                        <header>
+                            <h3>Groupe 'Marketing'</h3>
+                            <div>
+                                <button type="button" aria-label="Éditer">✏️</button>
+                                <button type="button" aria-label="Supprimer">🗑️</button>
+                            </div>
+                        </header>
+                        <p>12 Membres</p>
+                        <ul>
+                            <li>Sonia Hadid (Responsable)</li>
+                            <li>Equipe Créative</li>
+                            <li>+ 10 autres membres...</li>
+                        </ul>
+                    </article>
+
+                    <!-- Carte Groupe 3 -->
+                    <article>
+                        <header>
+                            <h3>Groupe 'Compang'</h3>
+                            <div>
+                                <button type="button" aria-label="Éditer">✏️</button>
+                                <button type="button" aria-label="Supprimer">🗑️</button>
+                            </div>
+                        </header>
+                        <p>11 Membres</p>
+                        <ul>
+                            <li>Membres du département</li>
+                        </ul>
+                    </article>
+
+                    <!-- Carte Groupe 4 -->
+                    <article>
+                        <header>
+                            <h3>Groupe 'Logistique'</h3>
+                            <div>
+                                <button type="button" aria-label="Éditer">✏️</button>
+                                <button type="button" aria-label="Supprimer">🗑️</button>
+                            </div>
+                        </header>
+                        <p>12 Membres</p>
+                        <ul>
+                            <li>Jean Dupont (Responsable)</li>
+                            <li>Équipe terrain</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
