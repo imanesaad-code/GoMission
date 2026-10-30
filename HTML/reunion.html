@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoMission - Planification de Réunion</title>
+    <link rel="stylesheet" href="../CSS/reunion.css">
+</head>
+<body>
+
+    <!-- En-tête / Navigation -->
+    <header>
+        <div>
+            <img src="../image/Logo moderne Gomission bleu et anthracite.png" alt="GoMission Logo">
+        </div>
+        <div>
+            <span>Jean Dupont, Sous-Directeur</span>
+            <button type="button" aria-label="Notifications">🔔</button>
+            <a href="auth.html">Déconnexion</a>
+        </div>
+    </header>
+
+    <!-- Contenu Principal -->
+    <main>
+        
+        <!-- Titre principal de la page -->
+        <header>
+            <h1>Planification d'une nouvelle réunion</h1>
+        </header>
+
+        <!-- Formulaire de planification (Divisé en 2 colonnes) -->
+        <form action="#" method="POST">
+            
+            <div>
+                <!-- Colonne Gauche : Détails de la Réunion -->
+                <section>
+                    <h2>1. Détails de la Réunion</h2>
+                    
+                    <div>
+                        <label for="ordre_jour">Intitulé / Ordre du jour</label>
+                        <textarea id="ordre_jour" name="ordre_jour" rows="4"></textarea>
+                    </div>
+
+                    <div>
+                        <label for="departement">Sélection du Service / Département</label>
+                        <select id="departement" name="departement">
+                            <option value="">-- Sélectionner --</option>
+                            <option value="rh">Ressources Humaines</option>
+                            <option value="it">Systèmes d'Information</option>
+                            <option value="finance">Finances</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="participants_internes">Participants Internes</label>
+                        <input type="text" id="participants_internes" name="participants_internes" placeholder="Rechercher et séler employés existents">
+                    </div>
+
+                    <div>
+                        <label for="participants_externes">Participants Externes</label>
+                        <input type="text" id="participants_externes" name="participants_externes" placeholder="Email ev@gmail.com, emout@gmail.com">
+                    </div>
+                </section>
+
+                <!-- Colonne Droite : Logistique -->
+                <section>
+                    <h2>2. Logistique</h2>
+                    
+                    <div>
+                        <label for="date_reunion">Date</label>
+                        <input type="date" id="date_reunion" name="date_reunion">
+                    </div>
+
+                    <div>
+                        <label for="heure_debut">Heure de début</label>
+                        <div>
+                            <input type="time" id="heure_debut" name="heure_debut">
+                            <span>⚠️ [Alerte : Conflit de créneau détecté]</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="duree">Durée</label>
+                        <select id="duree" name="duree">
+                            <option value="30m">30 minutes</option>
+                            <option value="1h">1 heure</option>
+                            <option value="2h">2 heures</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Type</label>
+                        <div>
+                            <label>
+                                <input type="radio" name="type_reunion" value="sur_site" checked>
+                                Sur site
+                            </label>
+                            <label>
+                                <input type="radio" name="type_reunion" value="en_ligne">
+                                En ligne
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="lieu">Lieu / Salle de réunion</label>
+                        <input type="text" id="lieu" name="lieu" placeholder="e.g., Salle de Conférence 1">
+                    </div>
+                </section>
+            </div>
+
+            <!-- Boutons d'Action -->
+            <div>
+                <p>[UX Rule: Confirmation required]</p>
+                <div>
+                    <button type="submit">Planifier la réunion</button>
+                    <button type="button">Annuler</button>
+                </div>
+            </div>
+
+        </form>
+
+    </main>
+
+</body>
+</html>
