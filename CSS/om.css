@@ -1,0 +1,360 @@
+/* ==========================================================================
+   GoMission - CSS Ordres de Mission (ordre-mission.css)
+   ========================================================================== */
+
+/* Réinitialisation de base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #f4f6f9;
+    color: #2c343e;
+    min-height: 100vh;
+}
+
+/* --------------------------------------------------------------------------
+   En-tête de Navigation (Header)
+   -------------------------------------------------------------------------- */
+body > header {
+    background-color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 40px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    margin-bottom: 30px;
+}
+
+body > header img {
+    height: 44px;
+    width: auto;
+    object-fit: contain;
+}
+
+body > header > div:last-child {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+body > header > div:last-child img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+body > header > div:last-child > div {
+    display: flex;
+    flex-direction: column;
+    font-size: 13px;
+}
+
+body > header > div:last-child > div span:first-child {
+    font-weight: 600;
+    color: #1a1d20;
+}
+
+body > header > div:last-child > div span:last-child {
+    color: #64748b;
+    font-size: 12px;
+}
+
+body > header button {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    position: relative;
+}
+
+body > header button::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 6px;
+    height: 6px;
+    background-color: #ff4d4f;
+    border-radius: 50%;
+}
+
+body > header a {
+    color: #0066ff;
+    text-decoration: none;
+    border: 1px solid #0066ff;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+body > header a:hover {
+    background-color: #0066ff;
+    color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   Conteneur Principal
+   -------------------------------------------------------------------------- */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 40px 20px;
+}
+
+/* En-tête principal : Titre & Bouton d'action */
+main > header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+main > header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a1d20;
+}
+
+main > header a {
+    background-color: #0066ff;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+main > header a:hover {
+    background-color: #0052cc;
+}
+
+/* --------------------------------------------------------------------------
+   Barre de Recherche et Filtres de Statut
+   -------------------------------------------------------------------------- */
+main > section:first-of-type {
+    background-color: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #e1e6ed;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+main > section:first-of-type input[type="text"] {
+    width: 320px;
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #1e293b;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+main > section:first-of-type input[type="text"]:focus {
+    border-color: #0066ff;
+    box-shadow: 0 0 0 2px rgba(0, 102, 255, 0.1);
+}
+
+/* Navigation des Filtres */
+main > section:first-of-type nav {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+main > section:first-of-type nav button {
+    background-color: #f1f5f9;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+}
+
+main > section:first-of-type nav button:hover {
+    background-color: #e2e8f0;
+}
+
+/* Écussons / Badges de comptage dans les filtres */
+main > section:first-of-type nav button span {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+/* Couleurs spécifiques des badges de filtres */
+main > section:first-of-type nav button:nth-child(2) {
+    background-color: #fff7ed;
+    color: #c2410c;
+    border-color: #ffedd5;
+}
+
+main > section:first-of-type nav button:nth-child(2) span {
+    background-color: #ea580c;
+}
+
+main > section:first-of-type nav button:nth-child(3) {
+    background-color: #f0fdf4;
+    color: #15803d;
+    border-color: #dcfce7;
+}
+
+main > section:first-of-type nav button:nth-child(3) span {
+    background-color: #16a34a;
+}
+
+main > section:first-of-type nav button:nth-child(4) {
+    background-color: #fef2f2;
+    color: #b91c1c;
+    border-color: #fee2e2;
+}
+
+main > section:first-of-type nav button:nth-child(4) span {
+    background-color: #dc2626;
+}
+
+/* --------------------------------------------------------------------------
+   Tableau des Ordres de Mission
+   -------------------------------------------------------------------------- */
+main > section:last-of-type {
+    background-color: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #e1e6ed;
+    padding: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th {
+    text-align: left;
+    padding: 12px 14px;
+    color: #1e293b;
+    font-weight: 700;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #334155;
+    vertical-align: middle;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+td strong {
+    color: #1e293b;
+    font-weight: 600;
+}
+
+/* Badges de Statut dans le tableau */
+td span {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Variantes de Statuts */
+tr:nth-child(1) td span {
+    background-color: #16a34a;
+    color: #ffffff;
+}
+
+tr:nth-child(2) td span {
+    background-color: #f59e0b;
+    color: #ffffff;
+}
+
+tr:nth-child(3) td span {
+    background-color: #dc2626;
+    color: #ffffff;
+}
+
+tr:nth-child(n+4) td span {
+    background-color: #64748b;
+    color: #ffffff;
+}
+
+/* Liens d'Actions */
+td a {
+    color: #0066ff;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 13px;
+    margin-right: 12px;
+    transition: color 0.2s;
+}
+
+td a:hover {
+    color: #0052cc;
+    text-decoration: underline;
+}
+
+td a:last-child {
+    margin-right: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive (Mobiles & Tablettes)
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+    main > section:first-of-type {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+
+    main > section:first-of-type input[type="text"] {
+        width: 100%;
+    }
+
+    main > section:first-of-type nav {
+        flex-wrap: wrap;
+    }
+
+    main > header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    main > header a {
+        width: 100%;
+        text-align: center;
+    }
+}
