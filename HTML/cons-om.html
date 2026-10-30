@@ -1,1 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoMission - Consultation & Exécution OM</title>
+    <link rel="stylesheet" href="../CSS/cons-om.css">
+</head>
+<body>
 
+    <!-- En-tête / Navigation -->
+    <header>
+        <div>
+            <img src="../image/Logo moderne Gomission bleu et anthracite.png" alt="GoMission Logo">
+        </div>
+        <div>
+            <span>Jean Dupont, Employé</span>
+            <button type="button" aria-label="Notifications">🔔</button>
+            <a href="auth.html">Déconnexion</a>
+        </div>
+    </header>
+
+    <!-- Contenu Principal -->
+    <main>
+        
+        <!-- Titre principal -->
+        <header>
+            <h1>Vue de Consultation & Exécution OM (Employé)</h1>
+        </header>
+
+        <!-- Conteneur grille pour les deux colonnes -->
+        <div>
+
+            <!-- Colonne Gauche : Fiche de Mission Signée -->
+            <section>
+                <header>
+                    <h2>1. FICHE DE MISSION SIGNÉE</h2>
+                    <p>#OM-2026-001-A</p>
+                </header>
+                
+                <div>
+                    <!-- Section infos basiques et QR Code -->
+                    <div>
+                        <!-- Infos textuelles -->
+                        <div>
+                            <p><strong>Nom</strong> Jean Dupont</p>
+                            <p><strong>Direction</strong> Direction Régionale</p>
+                            <p><strong>Dates</strong> #OM-2026-001-A</p>
+                        </div>
+                        
+                        <!-- Bloc QR Code et certification -->
+                        <div>
+                            <img src="../image/qr-code-placeholder.png" alt="QR Code de la mission">
+                            <p>N° Unique :<br>#OM-2026-001-A</p>
+                            <p>Signature Électronique :<br>Valide ✅</p>
+                        </div>
+                    </div>
+
+                    <!-- Bouton Google Maps -->
+                    <div>
+                        <a href="#" target="_blank">📍 Ouvrir la destination dans Google Maps</a>
+                    </div>
+
+                    <!-- Suite des détails -->
+                    <div>
+                        <p><strong>Date & Heure de départ</strong> 05/11/2026</p>
+                        <p><strong>Date & Heure de retour</strong> 05/11/2026</p>
+                        <p><strong>Remarques / NB</strong> Nom</p>
+                        <p><strong>Remarques / NB</strong> Recusua</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Colonne Droite : Justification Post-Mission -->
+            <section>
+                <header>
+                    <h2>2. JUSTIFICATION POST-MISSION & CLÔTURE</h2>
+                </header>
+                
+                <div>
+                    <p>Justificatifs (Reçus, Photos, PV)</p>
+
+                    <!-- Zone de glisser-déposer (Drag & Drop) -->
+                    <div>
+                        <h3>ZONE DE TÉLÉCHARGEMENT (Drag & Drop)</h3>
+                        <img src="../image/upload-cloud-icon.png" alt="Icône de téléchargement">
+                        <p>Cliquez ou glissez vos reçus, photos<br>et documents ici.</p>
+                        <!-- Champ de fichier caché pour le déclenchement au clic -->
+                        <input type="file" multiple hidden>
+                    </div>
+
+                    <!-- Zone de validation -->
+                    <div>
+                        <p>[Confirmation déclenchée après clic]</p>
+                        <button type="button">✓ Soumettre la justification et clôturer la mission</button>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
