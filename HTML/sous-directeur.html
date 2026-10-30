@@ -1,1 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoMission - Accueil</title>
+    <link rel="stylesheet" href="../CSS/sous-directeur.css">
+</head>
+<body>
 
+    <!-- Barre de navigation supérieure -->
+    <header>
+        <div>
+            <img src="../image/Logo moderne Gomission bleu et anthracite.png" alt="GoMission Logo">
+        </div>
+        <div>
+            <span>Jean Dupont, Sous-Directeur</span>
+            <button type="button" aria-label="Notifications">🔔</button>
+            <a href="auth.html">Déconnexion</a>
+        </div>
+    </header>
+
+    <!-- Contenu principal -->
+    <main>
+
+        <!-- Section des deux modules principaux -->
+        <section>
+            <!-- Carte 1 : Ordres de Mission -->
+            <article>
+                <div>
+                    <!-- Icône dossier -->
+                    <img src="../image/folder-icone.png" alt="Ordres de Mission">
+                </div>
+                <h2>Ordres de Mission</h2>
+                <p>Consulter, créer ou valider les ordres de mission.</p>
+                <a href="#">Gérer les Missions</a>
+            </article>
+
+            <!-- Carte 2 : Réunions -->
+            <article>
+                <div>
+                    <!-- Icône calendrier -->
+                    <img src="../image/calendar-icone.png" alt="Réunions">
+                </div>
+                <h2>Réunions</h2>
+                <p>Planifier une nouvelle réunion ou rejoindre une session existante.</p>
+                <a href="#">Organiser une Réunion</a>
+            </article>
+        </section>
+
+        <!-- Section : Aperçu des prochains événements / missions -->
+        <section>
+            <h2>Aperçu des prochains événements / missions</h2>
+            
+            <table>
+                <tbody>
+                    <!-- Ligne 1 -->
+                    <tr>
+                        <td>Mission - Direction Régionale | OM-2026-001</td>
+                        <td>28 oct. 2026</td>
+                        <td><span class="status pending">🟠 En attente</span></td>
+                    </tr>
+                    <!-- Ligne 2 -->
+                    <tr>
+                        <td>Réunion - Suivi Projet</td>
+                        <td>29 oct. 2026</td>
+                        <td><span class="status upcoming">🟢 À venir</span></td>
+                    </tr>
+                    <!-- Ligne 3 -->
+                    <tr>
+                        <td>Mission - Audit Interne | OM-2026-003</td>
+                        <td>31 oct. 2026</td>
+                        <td><span class="status rejected">🔴 Rejetée</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+</body>
+</html>
