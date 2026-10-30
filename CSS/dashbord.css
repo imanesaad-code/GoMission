@@ -1,0 +1,305 @@
+/* ==========================================================================
+   GoMission - CSS Tableau de Bord Directeur (directeur.css)
+   ========================================================================== */
+
+/* Réinitialisation de base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #f4f6f9;
+    color: #2c343e;
+    min-height: 100vh;
+}
+
+/* --------------------------------------------------------------------------
+   En-tête de Navigation (Header)
+   -------------------------------------------------------------------------- */
+body > header {
+    background-color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 40px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    margin-bottom: 30px;
+}
+
+body > header img {
+    height: 44px;
+    width: auto;
+    object-fit: contain;
+}
+
+body > header > div:last-child {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+body > header > div:last-child img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+body > header > div:last-child > div {
+    display: flex;
+    flex-direction: column;
+    font-size: 13px;
+}
+
+body > header > div:last-child > div span:first-child {
+    font-weight: 600;
+    color: #1a1d20;
+}
+
+body > header > div:last-child > div span:last-child {
+    color: #64748b;
+    font-size: 12px;
+}
+
+body > header a {
+    color: #1e293b;
+    text-decoration: none;
+    border: 1px solid #cbd5e1;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+body > header a:hover {
+    background-color: #f1f5f9;
+}
+
+/* --------------------------------------------------------------------------
+   Conteneur Principal
+   -------------------------------------------------------------------------- */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 40px 20px;
+}
+
+/* --------------------------------------------------------------------------
+   Section 1 : Cartes KPI (Indicateurs Clés)
+   -------------------------------------------------------------------------- */
+main > section:first-of-type {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+main > section:first-of-type article {
+    background-color: #ffffff;
+    border: 2px solid #1e293b;
+    border-radius: 12px;
+    padding: 20px 24px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+main > section:first-of-type article h2 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a1d20;
+    margin-bottom: 16px;
+}
+
+/* KPI 1 & 3: Valeurs et Tendances */
+main > section:first-of-type article:nth-child(1) > div,
+main > section:first-of-type article:nth-child(3) > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+main > section:first-of-type article:nth-child(1) p,
+main > section:first-of-type article:nth-child(3) p {
+    font-size: 36px;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+main > section:first-of-type article:nth-child(1) span,
+main > section:first-of-type article:nth-child(3) span {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e293b;
+    background-color: #f1f5f9;
+    padding: 4px 10px;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+}
+
+/* Style du badge Trend vert pour KPI 3 */
+main > section:first-of-type article:nth-child(3) span {
+    background-color: #dcfce7;
+    color: #15803d;
+    border-color: #bbf7d0;
+}
+
+/* KPI 2: Total Missions & Costs */
+main > section:first-of-type article:nth-child(2) > div {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+}
+
+main > section:first-of-type article:nth-child(2) > div > div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #f8fafc;
+    padding: 10px 14px;
+    border-radius: 8px;
+    flex: 1;
+}
+
+main > section:first-of-type article:nth-child(2) img {
+    width: 32px;
+    height: 32px;
+}
+
+main > section:first-of-type article:nth-child(2) span {
+    display: block;
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+main > section:first-of-type article:nth-child(2) p {
+    font-size: 20px;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+/* --------------------------------------------------------------------------
+   Barre d'Actions (Boutons Export)
+   -------------------------------------------------------------------------- */
+main > div {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+main > div button {
+    background-color: #1d4ed8;
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+main > div button:hover {
+    background-color: #1e40af;
+}
+
+/* --------------------------------------------------------------------------
+   Section 2 : Grille des Graphiques
+   -------------------------------------------------------------------------- */
+main > section:last-of-type {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 24px;
+    align-items: stretch;
+}
+
+main > section:last-of-type article {
+    background-color: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e1e6ed;
+    padding: 24px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+main > section:last-of-type article h2 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a1d20;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Zone d'affichage du visuel / image du graphique */
+main > section:last-of-type article > div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    margin-bottom: 16px;
+}
+
+main > section:last-of-type article img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Légende des Graphiques */
+main > section:last-of-type article ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: #475569;
+    font-weight: 500;
+}
+
+main > section:last-of-type article ul li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+main > section:last-of-type article ul li span {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    display: inline-block;
+}
+
+/* Couleurs des puces de la légende Donut */
+main > section:last-of-type article:first-child ul li:nth-child(1) span { background-color: #1d4ed8; }
+main > section:last-of-type article:first-child ul li:nth-child(2) span { background-color: #475569; }
+main > section:last-of-type article:first-child ul li:nth-child(3) span { background-color: #94a3b8; }
+main > section:last-of-type article:first-child ul li:nth-child(4) span { background-color: #0f172a; }
+
+/* Couleurs des puces de la légende Histogramme */
+main > section:last-of-type article:last-child ul li:nth-child(1) span { background-color: #1d4ed8; }
+main > section:last-of-type article:last-child ul li:nth-child(2) span { background-color: #1e293b; }
+
+/* --------------------------------------------------------------------------
+   Responsive (Mobiles & Tablettes)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+    main > section:first-of-type {
+        grid-template-columns: 1fr;
+    }
+
+    main > section:last-of-type {
+        grid-template-columns: 1fr;
+    }
+}
