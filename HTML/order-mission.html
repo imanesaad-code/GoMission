@@ -1,1 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoMission - Formulaire d'Ordre de Mission</title>
+    <link rel="stylesheet" href="../CSS/ordre-mission.css">
+</head>
+<body>
 
+    <!-- En-tête / Navigation -->
+    <header>
+        <div>
+            <img src="../image/Logo moderne Gomission bleu et anthracite.png" alt="GoMission Logo">
+        </div>
+        <div>
+            <span>Jean Dupont, Sous-Directeur</span>
+            <button type="button" aria-label="Notifications">🔔</button>
+            <a href="auth.html">Déconnexion</a>
+        </div>
+    </header>
+
+    <!-- Contenu Principal -->
+    <main>
+        <!-- Titre principal de la page -->
+        <div>
+            <h1>Formulaire d'Ordre de Mission - Création / Édition</h1>
+            <span>Rôle : Sous-Directeur</span>
+        </div>
+
+        <form action="#" method="POST">
+            
+            <!-- SECTION 1 : Identité de l'Employé -->
+            <section>
+                <div>
+                    <h2>1. IDENTITÉ DE L'EMPLOYÉ</h2>
+                    <span>Nouveau</span>
+                </div>
+                <div>
+                    <div>
+                        <label for="nom">Nom</label>
+                        <input type="text" id="nom" name="nom" placeholder="Nom" required>
+
+                        <label for="prenom">Prénom</label>
+                        <input type="text" id="prenom" name="prenom" placeholder="Prénom" required>
+                    </div>
+
+                    <div>
+                        <label for="fonction">Fonction</label>
+                        <input type="text" id="fonction" name="fonction" value="Jean Dupont" placeholder="Fonction">
+                    </div>
+
+                    <fieldset>
+                        <legend>Pièce de Contrôle</legend>
+                        <div>
+                            <input type="text" id="pc_num" name="pc_num" placeholder="N° PC">
+                            <input type="date" id="pc_date" name="pc_date" placeholder="Date">
+                            <input type="text" id="pc_delivre" name="pc_delivre" placeholder="Délivré par">
+                        </div>
+                    </fieldset>
+                </div>
+            </section>
+
+            <!-- SECTION 2 : Détails du Déplacement -->
+            <section>
+                <div>
+                    <h2>2. DÉTAILS DU DÉPLACEMENT</h2>
+                    <span>En cours d'édition</span>
+                </div>
+                <div>
+                    <div>
+                        <label for="destination">Destination</label>
+                        <input type="text" id="destination" name="destination" placeholder="Destination" required>
+                    </div>
+
+                    <div>
+                        <label for="motif">Motif de la mission</label>
+                        <input type="text" id="motif" name="motif" placeholder="Motif de la mission" required>
+                    </div>
+
+                    <div>
+                        <label for="depart_date">Date & Heure de départ</label>
+                        <div>
+                            <input type="date" id="depart_date" name="depart_date" value="2026-11-05">
+                            <input type="time" id="depart_time" name="depart_time" value="12:00">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="retour_date">Date & Heure de retour</label>
+                        <div>
+                            <input type="date" id="retour_date" name="retour_date" value="2026-11-05">
+                            <input type="time" id="retour_time" name="retour_time" value="17:00">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3 : Moyen de Transport -->
+            <section>
+                <div>
+                    <h2>3. MOYEN DE TRANSPORT</h2>
+                </div>
+                <div>
+                    <!-- Option 1 : Transport public -->
+                    <div>
+                        <label>
+                            <input type="checkbox" name="transport_type" value="public">
+                            Transport public
+                        </label>
+                    </div>
+
+                    <!-- Option 2 : Voiture de mission -->
+                    <div>
+                        <label>
+                            <input type="checkbox" name="transport_type" value="mission" checked>
+                            Voiture de mission
+                        </label>
+                        <input type="text" name="mission_marque" placeholder="Marque">
+                        <input type="text" name="mission_matricule" placeholder="Matricule">
+                    </div>
+
+                    <!-- Option 3 : Voiture personnelle -->
+                    <div>
+                        <label>
+                            <input type="checkbox" name="transport_type" value="personnelle">
+                            Voiture personnelle
+                        </label>
+                        <input type="text" name="perso_marque" placeholder="Marque">
+                        <input type="text" name="perso_matricule" placeholder="Matricule">
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4 : Remarques / NB -->
+            <section>
+                <div>
+                    <h2>4. REMARQUES / NB</h2>
+                </div>
+                <div>
+                    <textarea name="remarques" id="remarques" placeholder="Remarques" rows="4"></textarea>
+                </div>
+            </section>
+
+            <!-- BOUTONS D'ACTION (Boutons du Sous-Directeur) -->
+            <div>
+                <button type="submit" name="action" value="envoyer">&rarr; Envoyer au Directeur</button>
+                <button type="submit" name="action" value="modifier">Modifier</button>
+                <button type="reset" name="action" value="annuler">Annuler</button>
+            </div>
+
+        </form>
+    </main>
+
+</body>
+</html>
