@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoMission - Tableau de Bord Directeur</title>
+    <link rel="stylesheet" href="../CSS/dashbord.css">
+</head>
+<body>
+
+    <!-- En-tête / Navigation -->
+    <header>
+        <div>
+            <img src="../image/Logo moderne Gomission bleu et anthracite.png" alt="GoMission Logo">
+        </div>
+        <div>
+            <img src="../image/avatar-john-doe.png" alt="Avatar John Doe">
+            <div>
+                <span>John Doe</span>
+                <span>Director</span>
+            </div>
+            <a href="auth.html">Logout</a>
+        </div>
+    </header>
+
+    <!-- Contenu Principal -->
+    <main>
+
+        <!-- Cartes d'indicateurs clés (KPIs) -->
+        <section>
+            <!-- KPI 1: Taux d'absence -->
+            <article>
+                <h2>Total Absence Rate (%)</h2>
+                <div>
+                    <p>12.5%</p>
+                    <span>Trend ↗</span>
+                </div>
+            </article>
+
+            <!-- KPI 2: Missions & Coûts -->
+            <article>
+                <h2>Total Missions & Costs</h2>
+                <div>
+                    <div>
+                        <img src="../image/target-icon.png" alt="Missions Icon">
+                        <div>
+                            <span>Missions:</span>
+                            <p>450</p>
+                        </div>
+                    </div>
+                    <div>
+                        <img src="../image/money-icon.png" alt="Costs Icon">
+                        <div>
+                            <span>Costs:</span>
+                            <p>$1.2M</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- KPI 3: Taux de justification -->
+            <article>
+                <h2>Justification Rate (%)</h2>
+                <div>
+                    <p>88.2%</p>
+                    <span>Trend ↗</span>
+                </div>
+            </article>
+        </section>
+
+        <!-- Barre d'actions (Export) -->
+        <div>
+            <button type="button">📄 Export PDF</button>
+            <button type="button">📊 Export Excel</button>
+        </div>
+
+        <!-- Section Graphiques (Grille à 2 colonnes) -->
+        <section>
+            
+            <!-- Graphique Donut : Répartition des Justifications -->
+            <article>
+                <h2>Justification Rate Breakdown</h2>
+                <div>
+                    <!-- Emplacement du graphique Donut (SVG/Canvas) -->
+                    <img src="../image/chart-donut-placeholder.png" alt="Graphique Donut de Répartition des Justifications">
+                </div>
+                <!-- Légende du graphique -->
+                <ul>
+                    <li><span></span> Compliant</li>
+                    <li><span></span> Exceptions</li>
+                    <li><span></span> Pending</li>
+                    <li><span></span> Non-Compliant</li>
+                </ul>
+            </article>
+
+            <!-- Graphique en Bâtons : Distribution par Département -->
+            <article>
+                <h2>Distribution of Missions and Meetings by Department</h2>
+                <div>
+                    <!-- Emplacement du histogramme (SVG/Canvas) -->
+                    <img src="../image/chart-bar-placeholder.png" alt="Histogramme des Missions et Réunions par Département">
+                </div>
+                <!-- Légende du graphique -->
+                <ul>
+                    <li><span></span> Missions</li>
+                    <li><span></span> Meetings</li>
+                </ul>
+            </article>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
