@@ -1,1 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoMission - Connexion</title>
+    <link rel="stylesheet" href="../CSS/auth.css">
+</head>
+<body>
 
+    <!-- En-tête / Logo -->
+    <header>
+        <img src="../image/Logo moderne Gomission bleu et anthracite.png" alt="GoMission Logo">
+    </header>
+
+    <!-- Formulaire de connexion -->
+    <main>
+        <form action="/login" method="POST">
+            
+            <!-- Champ E-mail -->
+            <div>
+                <label for="email">E-mail professionnel</label>
+                <input type="email" id="email" name="email" placeholder="E-mail professionnel" required>
+            </div>
+
+            <!-- Champ Mot de passe -->
+            <div>
+                <label for="password">Mot de passe</label>
+                <input type="password" id="password" name="password" placeholder="Mot de passe" required>
+            </div>
+
+            <!-- Options (Se souvenir de moi & Mot de passe oublié) -->
+            <div>
+                <label for="remember">
+                    <input type="checkbox" id="remember" name="remember">
+                    Se souvenir de moi
+                </label>
+                <a href="/forgot-password">Mot de passe oublié ?</a>
+            </div>
+
+            <!-- Bouton de soumission -->
+            <div>
+                <button type="submit">Se connecter</button>
+            </div>
+
+        </form>
+    </main>
+
+    <!-- Pied de page -->
+    <footer>
+        <p>Plateforme certifiée de gestion des missions et réunions</p>
+    </footer>
+
+</body>
+</html>
