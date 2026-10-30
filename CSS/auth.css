@@ -1,1 +1,154 @@
 
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Corps de la page */
+body {
+    background-color: #f4f6f9;
+    color: #2c343e;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* En-tête / Logo */
+header {
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+header img {
+    height: 65px; /* Augmenté de 48px à 65px */
+    width: auto;
+    max-width: 100%; /* S'assure que le logo ne dépasse pas sur petit écran */
+    object-fit: contain;
+}
+
+/* Carte / Formulaire principal */
+main {
+    width: 100%;
+    max-width: 420px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 32px 28px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Champs de saisie */
+form > div {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Masquer visuellement les labels pour correspondre à la maquette tout en restant accessible */
+label[for="email"],
+label[for="password"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 14px;
+    color: #2c343e;
+    border: 1px solid #dcdfe6;
+    border-radius: 6px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="email"]::placeholder,
+input[type="password"]::placeholder {
+    color: #909399;
+}
+
+input[type="email"]:focus,
+input[type="password"]:focus {
+    border-color: #0066ff;
+    box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.15);
+}
+
+/* Ligne "Se souvenir de moi" et "Mot de passe oublié ?" */
+form > div:nth-child(3) {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: #2c343e;
+}
+
+label[for="remember"] {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+}
+
+input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #0066ff;
+    cursor: pointer;
+}
+
+a {
+    color: #2c343e;
+    text-decoration: underline;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: #0066ff;
+}
+
+/* Bouton de connexion */
+button[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background-color: #0066ff;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+button[type="submit"]:hover {
+    background-color: #0052cc;
+}
+
+/* Pied de page */
+footer {
+    margin-top: 40px;
+    text-align: center;
+}
+
+footer p {
+    font-size: 13px;
+    color: #606266;
+}
