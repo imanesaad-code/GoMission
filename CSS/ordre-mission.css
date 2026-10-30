@@ -1,1 +1,303 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
 
+body {
+    background-color: #f4f6f9;
+    color: #2c343e;
+    min-height: 100vh;
+    padding-bottom: 40px;
+}
+
+/* --------------------------------------------------------------------------
+   En-tête (Header)
+   -------------------------------------------------------------------------- */
+header {
+    background-color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 40px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    margin-bottom: 30px;
+}
+
+header img {
+    height: 48px;
+    width: auto;
+    object-fit: contain;
+}
+
+header > div:last-child {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+header button {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    position: relative;
+}
+
+header button::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 6px;
+    height: 6px;
+    background-color: #ff4d4f;
+    border-radius: 50%;
+}
+
+header a {
+    color: #0066ff;
+    text-decoration: none;
+    border: 1px solid #0066ff;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+header a:hover {
+    background-color: #0066ff;
+    color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   Conteneur Principal
+   -------------------------------------------------------------------------- */
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Titre principal et badge de rôle */
+main > div:first-child {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #1a1d20;
+}
+
+main > div:first-child > span {
+    background-color: #dbe8ff;
+    color: #0040a8;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Grille du Formulaire
+   -------------------------------------------------------------------------- */
+form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* Les sections prennent la forme de cartes */
+section {
+    background-color: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #e1e6ed;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+/* En-tête des sections (Bandeau sombre) */
+section > div:first-child {
+    background-color: #1e293b;
+    color: #ffffff;
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+section h2 {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* Badges dans les en-têtes de section */
+section > div:first-child > span {
+    background-color: #e2e8f0;
+    color: #1e293b;
+    font-size: 12px;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+/* Corps des cartes */
+section > div:last-child {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   Champs de saisie & Labels
+   -------------------------------------------------------------------------- */
+label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1a1d20;
+    display: block;
+    margin-bottom: 4px;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="time"],
+textarea {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #2c343e;
+    outline: none;
+    background-color: #ffffff;
+    transition: border-color 0.2s;
+}
+
+input:focus, textarea:focus {
+    border-color: #0066ff;
+}
+
+/* Dispositions spécifiques dans Section 1 & 2 */
+section:nth-child(1) > div:last-child > div:first-child,
+section:nth-child(2) > div:last-child > div:nth-child(3) > div,
+section:nth-child(2) > div:last-child > div:nth-child(4) > div {
+    display: flex;
+    gap: 10px;
+}
+
+/* Pièce de contrôle */
+fieldset {
+    border: none;
+    background-color: #f8fafc;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+fieldset legend {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1a1d20;
+    margin-bottom: 8px;
+}
+
+fieldset > div {
+    display: flex;
+    gap: 8px;
+}
+
+/* Section 3 : Moyen de Transport */
+section:nth-child(3) > div:last-child > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+section:nth-child(3) label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 0;
+    min-width: 150px;
+    font-weight: 500;
+}
+
+section:nth-child(3) input[type="checkbox"] {
+    accent-color: #0066ff;
+    width: 16px;
+    height: 16px;
+}
+
+/* Section 4 : Remarques */
+textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+/* --------------------------------------------------------------------------
+   Boutons d'action du bas
+   -------------------------------------------------------------------------- */
+form > div:last-child {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+button[type="submit"][value="envoyer"] {
+    background-color: #0066ff;
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button[type="submit"][value="envoyer"]:hover {
+    background-color: #0052cc;
+}
+
+button[type="submit"][value="modifier"] {
+    background-color: #6c757d;
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button[type="reset"] {
+    background-color: transparent;
+    color: #dc3545;
+    border: 1px solid #dc3545;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button[type="reset"]:hover {
+    background-color: #dc3545;
+    color: #ffffff;
+}
+
+/* Responsive pour écrans mobiles */
+@media (max-width: 768px) {
+    form {
+        grid-template-columns: 1fr;
+    }
+}
