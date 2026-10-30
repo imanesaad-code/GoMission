@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoMission - Services & Départements</title>
+    <link rel="stylesheet" href="../css/services-departements.css">
+</head>
+<body>
+
+    <!-- En-tête / Navigation -->
+    <header>
+        <div>
+            <img src="../image/Logo moderne Gomission bleu et anthracite.png" alt="GoMission Logo">
+        </div>
+        <div>
+            <img src="../image/avatar-marc-dubois.png" alt="Avatar Marc Dubois">
+            <div>
+                <span>Marc Dubois</span>
+                <span>(Administrateur)</span>
+            </div>
+            <button type="button" aria-label="Notifications">🔔</button>
+            <a href="auth.html">Déconnexion</a>
+        </div>
+    </header>
+
+    <!-- Contenu Principal -->
+    <main>
+        
+        <header>
+            <h1>Administration & Paramètres</h1>
+        </header>
+
+        <!-- Barre d'Onglets Navigation -->
+        <nav>
+            <ul>
+                <li><button type="button">1. Gestion des Accès</button></li>
+                <li><button type="button">2. Personnalisation de la plateforme</button></li>
+                <li><button type="button" class="active">3. Services & Départements</button></li>
+                <li><button type="button">4. Groupes de Réunion</button></li>
+            </ul>
+        </nav>
+
+        <!-- Contenu de l'onglet Services & Départements -->
+        <div>
+            
+            <!-- Section 1 : Formulaire d'ajout / modification de service -->
+            <section>
+                <header>
+                    <h2>Ajouter / Éditer un Service</h2>
+                </header>
+                <form action="#" method="POST">
+                    <div>
+                        <label for="code_service">Code du Service</label>
+                        <input type="text" id="code_service" name="code_service" placeholder="ex: DIR-RH, DSI, FIN" required>
+                    </div>
+
+                    <div>
+                        <label for="nom_service">Nom du Service / Département</label>
+                        <input type="text" id="nom_service" name="nom_service" placeholder="ex: Direction des Ressources Humaines" required>
+                    </div>
+
+                    <div>
+                        <label for="responsable_service">Responsable (Sous-Directeur / Chef de service)</label>
+                        <select id="responsable_service" name="responsable_service">
+                            <option value="">-- Sélectionner un responsable --</option>
+                            <option value="1">Jean Dupont (Sous-Directeur)</option>
+                            <option value="2">Amina Benali (Chef de Département)</option>
+                            <option value="3">Karim Mansouri (Directeur IT)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="description_service">Description / Missions</label>
+                        <textarea id="description_service" name="description_service" rows="3" placeholder="Description succincte du service..."></textarea>
+                    </div>
+
+                    <div>
+                        <button type="submit">+ Enregistrer le Service</button>
+                        <button type="reset">Annuler</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Section 2 : Liste des Services Existants -->
+            <section>
+                <header>
+                    <h2>Liste des Services Enregistrés</h2>
+                    <span>Total : 4 Services</span>
+                </header>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Service / Département</th>
+                            <th>Responsable</th>
+                            <th>Effectif</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>DIR-GEN</strong></td>
+                            <td>Direction Générale</td>
+                            <td>Jean-Paul (Directeur)</td>
+                            <td>5 employés</td>
+                            <td>
+                                <button type="button" aria-label="Éditer">✏️</button>
+                                <button type="button" aria-label="Supprimer">🗑️</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>DRH</strong></td>
+                            <td>Ressources Humaines</td>
+                            <td>Amina Benali</td>
+                            <td>12 employés</td>
+                            <td>
+                                <button type="button" aria-label="Éditer">✏️</button>
+                                <button type="button" aria-label="Supprimer">🗑️</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>DSI</strong></td>
+                            <td>Systèmes d'Information</td>
+                            <td>Karim Mansouri</td>
+                            <td>18 employés</td>
+                            <td>
+                                <button type="button" aria-label="Éditer">✏️</button>
+                                <button type="button" aria-label="Supprimer">🗑️</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>LOG</strong></td>
+                            <td>Logistique & Moyens Généraux</td>
+                            <td>Jean Dupont</td>
+                            <td>9 employés</td>
+                            <td>
+                                <button type="button" aria-label="Éditer">✏️</button>
+                                <button type="button" aria-label="Supprimer">🗑️</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
