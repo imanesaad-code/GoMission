@@ -1,1 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoMission - Validation & Signature</title>
+    <link rel="stylesheet" href="../CSS/directeur.css">
+</head>
+<body>
 
+    <!-- En-tête / Navigation -->
+    <header>
+        <div>
+            <img src="../image/Logo moderne Gomission bleu et anthracite.png" alt="GoMission Logo">
+        </div>
+        <div>
+            <span>Directeur, Jean-Paul (Role: Directeur)</span>
+            <button type="button" aria-label="Notifications">🔔</button>
+            <a href="auth.html">Déconnexion</a>
+        </div>
+    </header>
+
+    <!-- Contenu Principal -->
+    <main>
+        
+        <!-- En-tête de la page avec Titre, Statut et Bouton Retour -->
+        <header>
+            <div>
+                <h1>Validation & Signature - Ordre de Mission #OM-2026-001</h1>
+                <h2>(Employé: Jean Dupont)</h2>
+                <span>[ 🟠 Non traité ]</span>
+            </div>
+            <div>
+                <a href="#">Retour à la liste</a>
+            </div>
+        </header>
+
+        <!-- Section de division en deux colonnes -->
+        <div>
+            
+            <!-- Colonne Gauche : Synthèse de l'Ordre de Mission -->
+            <section>
+                <header>
+                    <h3>Synthèse de l'Ordre de Mission</h3>
+                </header>
+                <div>
+                    <h4>Nom</h4>
+                    <p>Jean Dupont</p>
+
+                    <h4>Direction Régionale</h4>
+                    <p>Direction Régionale</p>
+
+                    <h4>Dates</h4>
+                    <p>Date & Heure de départ - 05/11/2026</p>
+                    <p>Date & Heure de retour - 05/11/2026</p>
+
+                    <h4>Voiture Personnelle</h4>
+                    <p>Voiture Personnelle</p>
+                </div>
+            </section>
+
+            <!-- Colonne Droite : Décision du Directeur -->
+            <section>
+                <h3>Décision du Directeur</h3>
+                
+                <!-- Action : Accepter & Signer -->
+                <div>
+                    <button type="button">Accepter & Signer</button>
+                    <div>
+                        <p>Génère automatiquement le N° unique, la signature électronique et le QR Code de certification.</p>
+                        <!-- Image d'exemple pour la signature et le QR code -->
+                        <img src="../image/sample-signature-qr.png" alt="Signature et QR Code générés">
+                    </div>
+                </div>
+
+                <!-- Action : Rejeter -->
+                <div>
+                    <button type="button">Rejeter</button>
+                    <p>Ouvre une modale pour saisir le motif du rejet avec confirmation.</p>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
