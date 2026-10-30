@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoMission - Personnalisation de la plateforme</title>
+    <link rel="stylesheet" href="../CSS/personnalisation.css">
+</head>
+<body>
+
+    <!-- En-tête / Navigation -->
+    <header>
+        <div>
+            <img src="../image/Logo moderne Gomission bleu et anthracite.png" alt="GoMission Logo">
+        </div>
+        <div>
+            <img src="../image/avatar-marc-dubois.png" alt="Avatar Marc Dubois">
+            <div>
+                <span>Marc Dubois</span>
+                <span>(Administrateur)</span>
+            </div>
+            <button type="button" aria-label="Notifications">🔔</button>
+            <a href="auth.html">Déconnexion</a>
+        </div>
+    </header>
+
+    <!-- Contenu Principal -->
+    <main>
+        
+        <header>
+            <h1>Administration & Paramètres</h1>
+        </header>
+
+        <!-- Barre d'Onglets Navigation -->
+        <nav>
+            <ul>
+                <li><button type="button">1. Gestion des Accès</button></li>
+                <li><button type="button" class="active">2. Personnalisation de la plateforme</button></li>
+                <li><button type="button">3. Services & Départements</button></li>
+                <li><button type="button">4. Groupes de Réunion</button></li>
+            </ul>
+        </nav>
+
+        <!-- Formulaire de Personnalisation -->
+        <form action="#" method="POST" enctype="multipart/form-data">
+            
+            <div>
+                <!-- Section 1 : Identité Visuelle & Logos -->
+                <section>
+                    <header>
+                        <h2>Identité Visuelle & Logos</h2>
+                    </header>
+                    <div>
+                        <div>
+                            <label for="logo_principal">Logo Principal de la Plateforme</label>
+                            <input type="file" id="logo_principal" name="logo_principal" accept="image/*">
+                            <p>Formats acceptés : PNG, SVG (Fond transparent recommandé, max 2Mo)</p>
+                        </div>
+
+                        <div>
+                            <label for="favicon">Favicon (Icône de navigateur)</label>
+                            <input type="file" id="favicon" name="favicon" accept="image/x-icon,image/png">
+                            <p>Format recommandé : PNG 32x32px ou ICO</p>
+                        </div>
+
+                        <div>
+                            <label for="nom_organisme">Nom de l'Organisme / Entité</label>
+                            <input type="text" id="nom_organisme" name="nom_organisme" value="GoMission - République Algérienne">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 2 : Couleurs & Charte Graphique -->
+                <section>
+                    <header>
+                        <h2>Couleurs & Theme</h2>
+                    </header>
+                    <div>
+                        <div>
+                            <label for="couleur_principale">Couleur Principale (Boutons, Liens)</label>
+                            <input type="color" id="couleur_principale" name="couleur_principale" value="#0066FF">
+                        </div>
+
+                        <div>
+                            <label for="couleur_secondaire">Couleur Sombre (Bandeaux, En-têtes)</label>
+                            <input type="color" id="couleur_secondaire" name="couleur_secondaire" value="#1E293B">
+                        </div>
+
+                        <div>
+                            <label for="couleur_fond">Couleur de Fond Général</label>
+                            <input type="color" id="couleur_fond" name="couleur_fond" value="#F4F6F9">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 3 : Paramètres des Documents Exécutifs -->
+                <section>
+                    <header>
+                        <h2>Pied de Page des Ordres de Mission PDF</h2>
+                    </header>
+                    <div>
+                        <div>
+                            <label for="entete_pdf">Texte Officiel de En-tête / Cachet Étatique</label>
+                            <input type="text" id="entete_pdf" name="entete_pdf" value="République Algérienne Démocratique et Populaire - Ministère de la Numérisation">
+                        </div>
+
+                        <div>
+                            <label for="mention_legale">Mentions Légales de Certification</label>
+                            <textarea id="mention_legale" name="mention_legale" rows="3">Document certifié électroniquement par la plateforme GoMission. Toute falsification est passible de sanctions conformément à la loi en vigueur.</textarea>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Boutons d'Enregistrement -->
+            <div>
+                <button type="submit">Enregistrer les modifications</button>
+                <button type="reset">Réinitialiser les couleurs par défaut</button>
+            </div>
+
+        </form>
+
+    </main>
+
+</body>
+</html>
