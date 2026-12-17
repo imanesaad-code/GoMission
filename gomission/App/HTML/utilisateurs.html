@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Utilisateurs — GoMission</title><link rel="stylesheet" href="../CSS/global.css"></head>
+<body>
+  <header id="app-header"></header>
+  <main class="container">
+    <div class="page-head">
+      <div><h1>Gestion des utilisateurs</h1><p>Comptes, rôles applicatifs et rattachement aux services</p></div>
+      <button class="btn btn-primary" id="add-btn">+ Nouvel utilisateur</button>
+    </div>
+    <div class="alert alert-ok" id="temp-box" style="display:none"></div>
+    <div class="toolbar">
+      <input id="q" placeholder="Rechercher par nom ou e-mail…">
+      <select id="f-role"><option value="">Tous les rôles</option><option value="admin">Administrateur</option><option value="directeur">Directeur</option><option value="sousdirecteur">Sous-Directeur</option><option value="employe">Employé</option></select>
+      <select id="f-srv"><option value="">Tous les services</option></select>
+    </div>
+    <div class="card"><div class="table-wrap"><table>
+      <thead><tr><th>Nom</th><th>E-mail</th><th>Rôle</th><th>Service</th><th>Fonction</th><th>Statut</th><th>Actions</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table></div></div>
+  </main>
+
+  <div class="modal-bg" id="modal"><div class="modal">
+    <h2 id="m-title">Nouvel utilisateur</h2>
+    <div class="alert alert-err" id="m-err" style="display:none"></div>
+    <form id="m-form">
+      <input type="hidden" id="u-id">
+      <div class="form-grid">
+        <div class="field"><label>Prénom *</label><input id="u-prenom" required></div>
+        <div class="field"><label>Nom</label><input id="u-nom"></div>
+        <div class="field"><label>E-mail *</label><input id="u-email" type="email" required></div>
+        <div class="field"><label>Mot de passe temporaire <small id="pwd-hint">(vide = généré automatiquement)</small></label><input id="u-pwd" type="text" autocomplete="off"></div>
+        <div class="field"><label>Rôle *</label><select id="u-role"><option value="employe">Employé</option><option value="sousdirecteur">Sous-Directeur</option><option value="directeur">Directeur</option><option value="admin">Administrateur</option></select></div>
+        <div class="field"><label>Service</label><select id="u-srv"></select></div>
+        <div class="field"><label>Fonction</label><input id="u-fct"></div>
+        <div class="field"><label>Statut</label><select id="u-statut"><option>Actif</option><option>Suspendu</option></select></div>
+      </div>
+      <div class="actions" style="margin-top:18px"><button class="btn btn-primary" type="submit">Enregistrer</button><button class="btn btn-ghost" type="button" id="m-close">Annuler</button></div>
+    </form>
+  </div></div>
+
+  <script src="../JS/app.js"></script>
+  <script>
+    let USERS = [], SERVICES = [], ME = null;
+    function render() {
+      const q = document.getElementById('q').value.toLowerCase();
+      const r = document.getElementById('f-role').value, s = document.getElementById('f-srv').value;
+      const list = USERS.filter(u =>
+        (!q || (GM.fullName(u)+' '+u.email).toLowerCase().includes(q)) &&
+        (!r || u.role === r) && (!s || u.service === s));
+      document.getElementById('tbody').innerHTML = list.length ? list.map(u => `
+        <tr>
+          <td><strong>${GM.esc(GM.fullName(u))}</strong></td>
+          <td>${GM.esc(u.email)}</td>
+          <td><span class="badge b-info">${GM.esc(GM.ROLE_LABEL[u.role]||u.role)}</span></td>
+          <td>${GM.esc(u.service||'—')}</td>
+          <td>${GM.esc(u.fonction||'—')}</td>
+          <td><span class="badge ${u.statut==='Actif'?'b-ok':'b-err'}">${GM.esc(u.statut)}</span></td>
+          <td class="actions">
+            <button class="btn btn-sm btn-outline" onclick="editUser(${u.id})">Modifier</button>
+            <button class="btn btn-sm btn-ghost" onclick="resetPwd(${u.id})">Réinit. mot de passe</button>
+            ${u.id !== ME.id ? `<button class="btn btn-sm btn-ghost" onclick="toggleStat(${u.id},'${u.statut==='Actif'?'Suspendu':'Actif'}')">${u.statut==='Actif'?'Suspendre':'Activer'}</button>
+            <button class="btn btn-sm btn-danger" onclick="delUser(${u.id})">Supprimer</button>` : ''}
+          </td>
+        </tr>`).join('') : '<tr><td colspan="7" class="empty">Aucun utilisateur</td></tr>';
+    }
+    async function load() {
+      [USERS, SERVICES] = await Promise.all([GM.users.list(), GM.services.list()]);
+      const opts = SERVICES.map(s => `<option value="${GM.esc(s.code)}">${GM.esc(s.code)} — ${GM.esc(s.nom)}</option>`).join('');
+      document.getElementById('f-srv').innerHTML = '<option value="">Tous les services</option>' + opts;
+      document.getElementById('u-srv').innerHTML = '<option value="">— Aucun —</option>' + opts;
+      render();
+    }
+    function openModal(u) {
+      GM.showErrors('m-err', []);
+      document.getElementById('m-title').textContent = u ? 'Modifier l\'utilisateur' : 'Nouvel utilisateur';
+      document.getElementById('pwd-hint').textContent = u ? '(laisser vide pour conserver)' : '(vide = généré automatiquement)';
+      document.getElementById('u-id').value = u ? u.id : '';
+      document.getElementById('u-prenom').value = u ? u.prenom : '';
+      document.getElementById('u-nom').value = u ? u.nom : '';
+      document.getElementById('u-email').value = u ? u.email : '';
+      document.getElementById('u-pwd').value = '';
+      document.getElementById('u-role').value = u ? u.role : 'employe';
+      document.getElementById('u-srv').value = u ? (u.service||'') : '';
+      document.getElementById('u-fct').value = u ? u.fonction : '';
+      document.getElementById('u-statut').value = u ? u.statut : 'Actif';
+      document.getElementById('modal').classList.add('open');
+    }
+    window.editUser = id => openModal(USERS.find(u => u.id === id));
+    window.toggleStat = async (id, statut) => {
+      try { await GM.users.status(id, statut); GM.toast('Statut mis à jour', 'ok'); load(); }
+      catch (e) { GM.toast(e.message, 'err'); }
+    };
+    window.delUser = async id => {
+      if (!confirm('Supprimer définitivement cet utilisateur ?')) return;
+      try { await GM.users.remove(id); GM.toast('Utilisateur supprimé', 'ok'); load(); }
+      catch (e) { GM.toast(e.message, 'err'); }
+    };
+    function showTemp(email, pwd) {
+      const b = document.getElementById('temp-box');
+      b.innerHTML = `Mot de passe temporaire de <strong>${GM.esc(email)}</strong> : <code style="font-size:15px;user-select:all">${GM.esc(pwd)}</code><br><small>À communiquer à l'intéressé : il ne sera plus affiché. L'utilisateur devra le remplacer à sa première connexion.</small>`;
+      b.style.display = ''; window.scrollTo(0, 0);
+    }
+    window.resetPwd = async id => {
+      const u = USERS.find(x => x.id === id);
+      if (!confirm('Générer un nouveau mot de passe temporaire pour ' + GM.fullName(u) + ' ?')) return;
+      try { const r = await GM.users.resetPassword(id); showTemp(u.email, r.tempPassword); }
+      catch (e) { GM.toast(e.message, 'err'); }
+    };
+    document.getElementById('add-btn').onclick = () => openModal(null);
+    document.getElementById('m-close').onclick = () => document.getElementById('modal').classList.remove('open');
+    ['q','f-role','f-srv'].forEach(id => document.getElementById(id).oninput = render);
+    document.getElementById('m-form').onsubmit = async e => {
+      e.preventDefault();
+      const id = Number(document.getElementById('u-id').value);
+      try {
+        const r = await GM.users.save({
+          action: id ? 'update' : 'create', id,
+          prenom: document.getElementById('u-prenom').value,
+          nom: document.getElementById('u-nom').value,
+          email: document.getElementById('u-email').value,
+          password: document.getElementById('u-pwd').value,
+          role: document.getElementById('u-role').value,
+          service: document.getElementById('u-srv').value,
+          fonction: document.getElementById('u-fct').value,
+          statut: document.getElementById('u-statut').value
+        });
+        document.getElementById('modal').classList.remove('open');
+        GM.toast(id ? 'Utilisateur modifié' : 'Utilisateur créé', 'ok');
+        if (!id && r.tempPassword) showTemp(document.getElementById('u-email').value, r.tempPassword);
+        load();
+      } catch (ex) { GM.showErrors('m-err', [ex.message]); }
+    };
+    (async () => { ME = await GM.guard(['admin']); if (ME) load(); })();
+  </script>
+</body>
+</html>

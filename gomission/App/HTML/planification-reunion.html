@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Planifier une réunion — GoMission</title><link rel="stylesheet" href="../CSS/global.css"></head>
+<body>
+  <header id="app-header"></header>
+  <main class="container">
+    <div class="page-head"><div><h1>Planification des réunions</h1><p>Convocation, détection serveur des conflits et suivi des PV</p></div></div>
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin-bottom:12px">Nouvelle réunion</h3>
+        <div class="alert alert-err" id="err" style="display:none"></div>
+        <div class="alert alert-warn" id="conf" style="display:none"></div>
+        <form id="r-form">
+          <div class="form-grid">
+            <div class="field full"><label>Intitulé *</label><input id="titre" required></div>
+            <div class="field"><label>Service *</label><select id="service" required></select></div>
+            <div class="field"><label>Pré-remplir avec un groupe</label><select id="groupe"><option value="">— Aucun —</option></select></div>
+            <div class="field"><label>Date *</label><input id="date" type="date" required></div>
+            <div class="field"><label>Heure *</label><input id="heure" type="time" required value="10:00"></div>
+            <div class="field"><label>Durée (min)</label><input id="duree" type="number" min="15" max="480" value="60"></div>
+            <div class="field"><label>Mode</label><select id="type"><option value="sur_site">Sur site</option><option value="en_ligne">En ligne</option></select></div>
+            <div class="field full" id="f-lieu"><label>Salle / Lieu *</label><input id="lieu" placeholder="Ex : Salle de conférence 1"></div>
+            <div class="field full" id="f-lien" style="display:none"><label>Lien visioconférence *</label><input id="lien" type="url" placeholder="https://meet.jit.si/..."></div>
+            <div class="field full"><label>Participants internes *</label><div id="parts" style="max-height:140px;overflow:auto;border:1px solid var(--border);border-radius:8px;padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:4px"></div></div>
+            <div class="field full"><label>Invités externes (e-mails séparés par des virgules)</label><input id="externes" placeholder="partenaire@externe.com"></div>
+          </div>
+          <button class="btn btn-primary" style="margin-top:16px" type="submit">Planifier la réunion</button>
+        </form>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:12px">Réunions existantes</h3>
+        <div id="list"></div>
+      </div>
+    </div>
+  </main>
+  <script src="../JS/app.js"></script>
+  <script>
+    let USERS = [], GROUPS = [], SERVICES = [];
+    const getParts = () => [...document.querySelectorAll('#parts input:checked')].map(i => Number(i.value));
+    async function checkConf() {
+      const date = document.getElementById('date').value, heure = document.getElementById('heure').value;
+      const parts = getParts(), box = document.getElementById('conf');
+      if (!date || !heure || !parts.length) { box.style.display = 'none'; return; }
+      const cs = await GM.meetings.conflicts({ date, heure, duree: Number(document.getElementById('duree').value)||60, participants: parts });
+      if (cs.length) { box.style.display = 'block'; box.innerHTML = '<strong>Conflits détectés :</strong><br>' + cs.map(GM.esc).join('<br>'); }
+      else box.style.display = 'none';
+    }
+    async function loadList() {
+      const rs = await GM.meetings.list(true);
+      document.getElementById('list').innerHTML = rs.length ? rs.map(r => `
+        <div style="padding:12px 0;border-bottom:1px solid var(--border)">
+          <div class="flex-between">
+            <strong>${GM.esc(r.titre)}</strong>
+            ${r.annule ? '<span class="badge b-err">Annulée</span>' : `<span class="badge b-info">${GM.esc(r.service)}</span>`}
+          </div>
+          <small style="color:var(--muted)">${GM.fmtDate(r.date)} à ${GM.esc(r.heure)} (${r.duree} min) · ${r.type==='en_ligne'?'Visio':'Salle : '+GM.esc(r.lieu)}</small>
+          ${!r.annule ? `<div class="actions" style="margin-top:8px"><button class="btn btn-sm btn-outline" onclick="savePv(${r.id})">PV / Compte-rendu</button><button class="btn btn-sm btn-danger" onclick="cancelR(${r.id})">Annuler</button></div>` : ''}
+          ${r.pv ? `<div style="margin-top:6px;font-size:12px;background:#f8fafc;padding:8px;border-radius:6px"><strong>PV :</strong> ${GM.esc(r.pv)}</div>` : ''}
+        </div>`).join('') : '<div class="empty">Aucune réunion</div>';
+    }
+    window.savePv = async id => {
+      const pv = prompt('Saisissez le compte-rendu / PV de la réunion :');
+      if (pv === null) return;
+      try { await GM.meetings.report(id, pv); GM.toast('PV enregistré', 'ok'); loadList(); }
+      catch (e) { GM.toast(e.message, 'err'); }
+    };
+    window.cancelR = async id => {
+      if (!confirm('Annuler cette réunion ? Les participants seront notifiés.')) return;
+      try { await GM.meetings.cancel(id); GM.toast('Réunion annulée', 'ok'); loadList(); }
+      catch (e) { GM.toast(e.message, 'err'); }
+    };
+    document.getElementById('type').onchange = e => {
+      const on = e.target.value === 'en_ligne';
+      document.getElementById('f-lieu').style.display = on ? 'none' : '';
+      document.getElementById('f-lien').style.display = on ? '' : 'none';
+    };
+    document.getElementById('groupe').onchange = e => {
+      const g = GROUPS.find(x => x.id === Number(e.target.value));
+      if (!g) return;
+      document.querySelectorAll('#parts input').forEach(i => { if (g.membres.includes(Number(i.value))) i.checked = true; });
+      checkConf();
+    };
+    ['date','heure','duree'].forEach(k => document.getElementById(k).onchange = checkConf);
+    (async () => {
+      if (!await GM.guard(['sousdirecteur'])) return;
+      [USERS, GROUPS, SERVICES] = await Promise.all([GM.users.list(), GM.groups.list(), GM.services.list()]);
+      document.getElementById('service').innerHTML = SERVICES.map(s => `<option value="${GM.esc(s.code)}">${GM.esc(s.code)} — ${GM.esc(s.nom)}</option>`).join('');
+      document.getElementById('groupe').innerHTML = '<option value="">— Aucun —</option>' + GROUPS.map(g => `<option value="${g.id}">${GM.esc(g.nom)}</option>`).join('');
+      document.getElementById('parts').innerHTML = USERS.filter(u=>u.statut==='Actif').map(u =>
+        `<label class="inline-check"><input type="checkbox" value="${u.id}"> ${GM.esc(GM.fullName(u))}</label>`).join('');
+      document.getElementById('parts').onchange = checkConf;
+      loadList();
+
+      document.getElementById('r-form').onsubmit = async e => {
+        e.preventDefault();
+        GM.showErrors('err', []);
+        const ext = document.getElementById('externes').value.split(',').map(s=>s.trim()).filter(Boolean);
+        try {
+          await GM.meetings.create({
+            titre: document.getElementById('titre').value, service: document.getElementById('service').value,
+            groupeId: Number(document.getElementById('groupe').value)||null,
+            date: document.getElementById('date').value, heure: document.getElementById('heure').value,
+            duree: Number(document.getElementById('duree').value)||60, type: document.getElementById('type').value,
+            lieu: document.getElementById('lieu').value, lien: document.getElementById('lien').value,
+            participants: getParts(), externes: ext
+          });
+          GM.toast('Réunion planifiée', 'ok');
+          document.getElementById('r-form').reset();
+          document.getElementById('conf').style.display = 'none';
+          loadList();
+        } catch (ex) { GM.showErrors('err', [ex.message]); }
+      };
+    })();
+  </script>
+</body>
+</html>

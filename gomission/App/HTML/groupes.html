@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Groupes — GoMission</title><link rel="stylesheet" href="../CSS/global.css"></head>
+<body>
+  <header id="app-header"></header>
+  <main class="container">
+    <div class="page-head">
+      <div><h1>Groupes de travail</h1><p>Listes de diffusion internes pour convoquer rapidement des réunions</p></div>
+      <button class="btn btn-primary" id="add-btn">+ Nouveau groupe</button>
+    </div>
+    <div class="card"><div class="table-wrap"><table>
+      <thead><tr><th>Groupe</th><th>Service</th><th>Membres</th><th>Description</th><th>Actions</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table></div></div>
+  </main>
+  <div class="modal-bg" id="modal"><div class="modal">
+    <h2 id="m-title">Nouveau groupe</h2>
+    <div class="alert alert-err" id="m-err" style="display:none"></div>
+    <form id="m-form">
+      <input type="hidden" id="g-id">
+      <div class="form-grid">
+        <div class="field"><label>Nom du groupe *</label><input id="g-nom" required></div>
+        <div class="field"><label>Service *</label><select id="g-srv" required></select></div>
+        <div class="field full"><label>Description</label><input id="g-desc"></div>
+        <div class="field full"><label>Membres *</label><div id="g-members" style="max-height:180px;overflow:auto;border:1px solid var(--border);border-radius:8px;padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px"></div></div>
+      </div>
+      <div class="actions" style="margin-top:16px"><button class="btn btn-primary" type="submit">Enregistrer</button><button class="btn btn-ghost" type="button" id="m-close">Annuler</button></div>
+    </form>
+  </div></div>
+  <script src="../JS/app.js"></script>
+  <script>
+    let GROUPS = [], USERS = [], SERVICES = [];
+    async function load() {
+      [GROUPS, USERS, SERVICES] = await Promise.all([GM.groups.list(), GM.users.list(), GM.services.list()]);
+      document.getElementById('g-srv').innerHTML = SERVICES.map(s => `<option value="${GM.esc(s.code)}">${GM.esc(s.code)} — ${GM.esc(s.nom)}</option>`).join('');
+      const uMap = Object.fromEntries(USERS.map(u => [u.id, GM.fullName(u)]));
+      document.getElementById('tbody').innerHTML = GROUPS.length ? GROUPS.map(g => `
+        <tr>
+          <td><strong>${GM.esc(g.nom)}</strong></td>
+          <td><span class="badge b-info">${GM.esc(g.service)}</span></td>
+          <td>${g.membres.map(id => GM.esc(uMap[id]||'#'+id)).join(', ')}</td>
+          <td>${GM.esc(g.desc||'—')}</td>
+          <td class="actions">
+            <button class="btn btn-sm btn-outline" onclick="editG(${g.id})">Modifier</button>
+            <button class="btn btn-sm btn-danger" onclick="delG(${g.id})">Supprimer</button>
+          </td>
+        </tr>`).join('') : '<tr><td colspan="5" class="empty">Aucun groupe</td></tr>';
+    }
+    function openModal(g) {
+      GM.showErrors('m-err', []);
+      document.getElementById('m-title').textContent = g ? 'Modifier le groupe' : 'Nouveau groupe';
+      document.getElementById('g-id').value = g ? g.id : '';
+      document.getElementById('g-nom').value = g ? g.nom : '';
+      document.getElementById('g-srv').value = g ? g.service : (SERVICES[0]?.code || '');
+      document.getElementById('g-desc').value = g ? (g.desc||'') : '';
+      const sel = new Set(g ? g.membres : []);
+      document.getElementById('g-members').innerHTML = USERS.filter(u=>u.statut==='Actif').map(u =>
+        `<label class="inline-check"><input type="checkbox" value="${u.id}" ${sel.has(u.id)?'checked':''}> ${GM.esc(GM.fullName(u))}</label>`).join('');
+      document.getElementById('modal').classList.add('open');
+    }
+    window.editG = id => openModal(GROUPS.find(g => g.id === id));
+    window.delG = async id => {
+      if (!confirm('Supprimer ce groupe ?')) return;
+      try { await GM.groups.remove(id); GM.toast('Groupe supprimé', 'ok'); load(); }
+      catch (e) { GM.toast(e.message, 'err'); }
+    };
+    document.getElementById('add-btn').onclick = () => openModal(null);
+    document.getElementById('m-close').onclick = () => document.getElementById('modal').classList.remove('open');
+    document.getElementById('m-form').onsubmit = async e => {
+      e.preventDefault();
+      const id = Number(document.getElementById('g-id').value);
+      const membres = [...document.querySelectorAll('#g-members input:checked')].map(i => Number(i.value));
+      try {
+        await GM.groups.save({
+          action: id ? 'update' : 'create', id,
+          nom: document.getElementById('g-nom').value,
+          service: document.getElementById('g-srv').value,
+          desc: document.getElementById('g-desc').value,
+          membres
+        });
+        document.getElementById('modal').classList.remove('open');
+        GM.toast('Groupe enregistré', 'ok'); load();
+      } catch (ex) { GM.showErrors('m-err', [ex.message]); }
+    };
+    (async () => { if (await GM.guard(['admin'])) load(); })();
+  </script>
+</body>
+</html>

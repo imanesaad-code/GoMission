@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Espace Employé — GoMission</title><link rel="stylesheet" href="../CSS/global.css"></head>
+<body>
+  <header id="app-header"></header>
+  <main class="container">
+    <div class="page-head">
+      <div><h1>Mon espace employé</h1><p>Vos ordres de mission, dépôt de justificatifs et réunions</p></div>
+      <div class="actions"><a class="btn btn-outline" href="rejoindre-reunion.html">Mes réunions</a><a class="btn btn-primary" href="calendrier.html">Mon calendrier</a></div>
+    </div>
+    <div class="kpi-grid" id="kpis"></div>
+    <div class="card"><div class="table-wrap"><table>
+      <thead><tr><th>N°</th><th>Destination</th><th>Motif</th><th>Dates</th><th>Statut</th><th>Actions</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table></div></div>
+  </main>
+  <script src="../JS/app.js"></script>
+  <script>
+    (async () => {
+      if (!await GM.guard(['employe'])) return;
+      const ms = await GM.missions.list();
+      document.getElementById('kpis').innerHTML = `
+        <div class="kpi"><span class="label">Total missions</span><span class="val">${ms.length}</span></div>
+        <div class="kpi"><span class="label">Signées à justifier</span><span class="val" style="color:var(--warn)">${ms.filter(m=>m.statut==='signe'&&!m.cloturee).length}</span></div>
+        <div class="kpi"><span class="label">Clôturées</span><span class="val" style="color:var(--ok)">${ms.filter(m=>m.cloturee).length}</span></div>
+        <div class="kpi"><span class="label">En attente</span><span class="val">${ms.filter(m=>m.statut==='non_traite').length}</span></div>`;
+      document.getElementById('tbody').innerHTML = ms.length ? ms.map(m => `
+        <tr>
+          <td><strong>${GM.esc(m.numero)}</strong></td>
+          <td>${GM.esc(m.destination)}</td>
+          <td>${GM.esc(m.motif)}</td>
+          <td>${GM.fmtDate(m.depart)} → ${GM.fmtDate(m.retour)}</td>
+          <td>${GM.statusBadge(m)}</td>
+          <td class="actions">
+            <a class="btn btn-sm btn-outline" href="cons-om.html?id=${m.id}">Consulter</a>
+            ${m.statut==='signe' && !m.cloturee ? `<a class="btn btn-sm btn-ok" href="cloturer-om.html?id=${m.id}">Clôturer & justifier</a>` : ''}
+          </td>
+        </tr>`).join('') : '<tr><td colspan="6" class="empty">Aucun ordre de mission attribué</td></tr>';
+    })();
+  </script>
+</body>
+</html>

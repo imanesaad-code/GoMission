@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Validation des ordres de mission — GoMission</title><link rel="stylesheet" href="../CSS/global.css"></head>
+<body>
+  <header id="app-header"></header>
+  <main class="container">
+    <div class="page-head">
+      <div><h1>Validation des ordres de mission</h1><p>Signature électronique certifiée ou rejet motivé</p></div>
+      <a class="btn btn-outline" href="dashboard.html">Tableau de bord</a>
+    </div>
+    <div class="toolbar">
+      <select id="f-statut"><option value="non_traite">À signer (non traités)</option><option value="">Tous les ordres</option><option value="signe">Signés</option><option value="rejete">Rejetés</option></select>
+    </div>
+    <div class="card"><div class="table-wrap"><table>
+      <thead><tr><th>N°</th><th>Employé</th><th>Destination</th><th>Dates</th><th>Coût</th><th>Statut</th><th>Actions</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table></div></div>
+  </main>
+
+  <div class="modal-bg" id="rej-modal"><div class="modal">
+    <h2>Rejeter l'ordre de mission</h2>
+    <input type="hidden" id="rej-id">
+    <div class="field"><label>Motif obligatoire du rejet *</label><textarea id="rej-motif" required placeholder="Ex : Budget insuffisant, dates en conflit…"></textarea></div>
+    <div class="actions" style="margin-top:16px"><button class="btn btn-danger" id="rej-ok">Confirmer le rejet</button><button class="btn btn-ghost" id="rej-cancel">Annuler</button></div>
+  </div></div>
+
+  <script src="../JS/app.js"></script>
+  <script>
+    async function load() {
+      const list = await GM.missions.list(document.getElementById('f-statut').value);
+      document.getElementById('tbody').innerHTML = list.length ? list.map(m => `
+        <tr>
+          <td><strong>${GM.esc(m.numero)}</strong></td>
+          <td>${GM.esc(m.employeNom)}<br><small style="color:var(--muted)">${GM.esc(m.employeService)}</small></td>
+          <td>${GM.esc(m.destination)}<br><small style="color:var(--muted)">${GM.esc(m.motif)}</small></td>
+          <td>${GM.fmtDate(m.depart)} → ${GM.fmtDate(m.retour)}</td>
+          <td>${GM.fmtMoney(m.cout)}</td>
+          <td>${GM.statusBadge(m)}</td>
+          <td class="actions">
+            <a class="btn btn-sm btn-outline" href="cons-om.html?id=${m.id}">Détails</a>
+            ${m.statut === 'non_traite' ? `<button class="btn btn-sm btn-ok" onclick="approve(${m.id})">Signer</button><button class="btn btn-sm btn-danger" onclick="openRej(${m.id})">Rejeter</button>` : ''}
+          </td>
+        </tr>`).join('') : '<tr><td colspan="7" class="empty">Aucun ordre de mission dans cette catégorie</td></tr>';
+    }
+    window.approve = async id => {
+      if (!confirm('Apposer votre signature électronique sur cet ordre de mission ?')) return;
+      try { const r = await GM.missions.approve(id); GM.toast('Signé : ' + r.signature_code, 'ok'); load(); }
+      catch (e) { GM.toast(e.message, 'err'); }
+    };
+    window.openRej = id => {
+      document.getElementById('rej-id').value = id;
+      document.getElementById('rej-motif').value = '';
+      document.getElementById('rej-modal').classList.add('open');
+    };
+    document.getElementById('rej-cancel').onclick = () => document.getElementById('rej-modal').classList.remove('open');
+    document.getElementById('rej-ok').onclick = async () => {
+      const id = Number(document.getElementById('rej-id').value);
+      const motif = document.getElementById('rej-motif').value.trim();
+      if (!motif) { GM.toast('Indiquez le motif du rejet.', 'err'); return; }
+      try {
+        await GM.missions.reject(id, motif);
+        document.getElementById('rej-modal').classList.remove('open');
+        GM.toast('Ordre rejeté', 'ok'); load();
+      } catch (e) { GM.toast(e.message, 'err'); }
+    };
+    document.getElementById('f-statut').onchange = load;
+    (async () => { if (await GM.guard(['directeur'])) load(); })();
+  </script>
+</body>
+</html>

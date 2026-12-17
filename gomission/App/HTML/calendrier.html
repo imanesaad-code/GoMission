@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calendrier — GoMission</title><link rel="stylesheet" href="../CSS/global.css"></head>
+<body>
+  <header id="app-header"></header>
+  <main class="container">
+    <div class="page-head">
+      <div><h1>Calendrier unifié</h1><p>Missions validées et réunions programmées</p></div>
+      <div class="actions">
+        <button class="btn btn-outline" id="prev">← Précédent</button>
+        <strong id="month-label" style="min-width:150px;text-align:center"></strong>
+        <button class="btn btn-outline" id="next">Suivant →</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="cal-grid" id="cal-head">
+        <div class="cal-head">Lun</div><div class="cal-head">Mar</div><div class="cal-head">Mer</div><div class="cal-head">Jeu</div><div class="cal-head">Ven</div><div class="cal-head">Sam</div><div class="cal-head">Dim</div>
+      </div>
+      <div class="cal-grid" id="cal-body" style="margin-top:6px"></div>
+    </div>
+  </main>
+  <script src="../JS/app.js"></script>
+  <script>
+    let cur = new Date(); cur.setDate(1); let MISSIONS = [], MEETINGS = [];
+    function render() {
+      const y = cur.getFullYear(), m = cur.getMonth();
+      document.getElementById('month-label').textContent = cur.toLocaleDateString('fr-FR', { month:'long', year:'numeric' });
+      const first = new Date(y, m, 1), offset = (first.getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate();
+      let html = '';
+      for (let i = 0; i < offset; i++) html += '<div class="cal-cell" style="background:#f8fafc"></div>';
+      for (let d = 1; d <= days; d++) {
+        const iso = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        const evM = MISSIONS.filter(x => x.statut !== 'annule' && x.statut !== 'rejete' && x.depart <= iso && x.retour >= iso)
+          .map(x => `<a class="ev ev-m" href="cons-om.html?id=${x.id}" title="${GM.esc(x.numero)} ${GM.esc(x.destination)}">OM ${GM.esc(x.employeNom)}</a>`).join('');
+        const evR = MEETINGS.filter(x => !x.annule && x.date === iso)
+          .map(x => `<a class="ev ev-r" href="rejoindre-reunion.html" title="${GM.esc(x.titre)}">${GM.esc(x.heure)} ${GM.esc(x.titre)}</a>`).join('');
+        html += `<div class="cal-cell"><div class="day">${d}</div>${evM}${evR}</div>`;
+      }
+      document.getElementById('cal-body').innerHTML = html;
+    }
+    document.getElementById('prev').onclick = () => { cur.setMonth(cur.getMonth()-1); render(); };
+    document.getElementById('next').onclick = () => { cur.setMonth(cur.getMonth()+1); render(); };
+    (async () => {
+      const me = await GM.guard(); if (!me) return;
+      [MISSIONS, MEETINGS] = await Promise.all([GM.missions.list(), GM.meetings.list(me.role !== 'employe')]);
+      render();
+    })();
+  </script>
+</body>
+</html>

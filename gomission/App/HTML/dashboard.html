@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tableau de bord — GoMission</title><link rel="stylesheet" href="../CSS/global.css"></head>
+<body>
+  <header id="app-header"></header>
+  <main class="container">
+    <div class="page-head">
+      <div><h1>Tableau de bord analytique</h1><p>Indicateurs consolidés des missions, absences, coûts et réunions</p></div>
+      <div class="actions">
+        <button class="btn btn-outline" id="csv-btn">Exporter CSV</button>
+        <button class="btn btn-primary" onclick="window.print()">Imprimer</button>
+      </div>
+    </div>
+    <div class="toolbar">
+      <select id="period"><option value="all">Toute la période</option><option value="mois">Mois en cours</option><option value="30">30 derniers jours</option></select>
+      <select id="service"><option value="all">Tous les services</option></select>
+    </div>
+    <div class="kpi-grid" id="kpis"></div>
+    <div class="grid-2">
+      <div class="card"><h3 style="margin-bottom:14px">Activité par service</h3><div class="bars" id="bars"></div></div>
+      <div class="card"><h3 style="margin-bottom:14px">Suivi des justificatifs</h3><div id="justif-stats"></div></div>
+    </div>
+  </main>
+  <script src="../JS/app.js"></script>
+  <script>
+    let LAST_DATA = null;
+    async function load() {
+      const p = document.getElementById('period').value, s = document.getElementById('service').value;
+      const d = await GM.dashboard(p, s);
+      LAST_DATA = d;
+      const k = d.kpi;
+      document.getElementById('kpis').innerHTML = `
+        <div class="kpi"><span class="label">Taux d'absence mission</span><span class="val">${k.tauxAbsence} %</span></div>
+        <div class="kpi"><span class="label">Total missions</span><span class="val">${k.totalMissions}</span></div>
+        <div class="kpi"><span class="label">Coût engagé</span><span class="val">${GM.fmtMoney(k.coutTotal)}</span></div>
+        <div class="kpi"><span class="label">Taux de justification</span><span class="val">${k.tauxJustification !== null ? k.tauxJustification + ' %' : '—'}</span></div>`;
+      const maxV = Math.max(1, ...d.byService.map(x => x.missions + x.reunions));
+      document.getElementById('bars').innerHTML = d.byService.length ? d.byService.map(x => {
+        const tot = x.missions + x.reunions;
+        return `<div class="bar-row"><span>${GM.esc(x.code)}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.round((tot/maxV)*100)}%"></div></div><strong>${x.missions} OM · ${x.reunions} Réu.</strong></div>`;
+      }).join('') : '<div class="empty">Aucune donnée</div>';
+      document.getElementById('justif-stats').innerHTML = `
+        <div class="kpi-grid" style="margin:0">
+          <div class="kpi"><span class="label">Justifiées & clôturées</span><span class="val" style="color:var(--ok)">${k.justifiees}</span></div>
+          <div class="kpi"><span class="label">En attente de justificatif</span><span class="val" style="color:var(--warn)">${k.nonJustifiees}</span></div>
+          <div class="kpi"><span class="label">Rejetées</span><span class="val" style="color:var(--danger)">${k.rejetees}</span></div>
+        </div>`;
+    }
+    document.getElementById('csv-btn').onclick = () => {
+      if (!LAST_DATA) return;
+      const rows = [['Numéro','Employé','Service','Destination','Départ','Retour','Statut','Clôturée','Coût (DA)']];
+      LAST_DATA.missions.forEach(m => rows.push([m.numero,m.employe,m.service,m.destination,m.depart,m.retour,m.statut,m.cloturee?'Oui':'Non',m.cout]));
+      GM.exportCSV('gomission-rapport.csv', rows);
+    };
+    ['period','service'].forEach(id => document.getElementById(id).onchange = load);
+    (async () => {
+      if (!await GM.guard(['directeur','admin'])) return;
+      const srvs = await GM.services.list();
+      document.getElementById('service').innerHTML = '<option value="all">Tous les services</option>' +
+        srvs.map(s => `<option value="${GM.esc(s.code)}">${GM.esc(s.code)} — ${GM.esc(s.nom)}</option>`).join('');
+      load();
+    })();
+  </script>
+</body>
+</html>

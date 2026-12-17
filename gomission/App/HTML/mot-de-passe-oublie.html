@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mot de passe oublié — GoMission</title>
+  <link rel="stylesheet" href="../CSS/global.css">
+  <style>body{display:flex;align-items:center;justify-content:center;padding:24px}.box{max-width:440px;width:100%;background:#fff;border:1px solid var(--border);border-radius:16px;padding:32px}</style>
+</head>
+<body>
+  <div class="box">
+    <h1 style="font-size:21px;margin-bottom:6px">Réinitialiser le mot de passe</h1>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:18px">Saisissez votre adresse e-mail professionnelle pour générer un lien sécurisé valable 30 minutes.</p>
+    <div id="msg"></div>
+    <form id="f">
+      <div class="field"><label for="email">E-mail professionnel</label><input id="email" type="email" required placeholder="prenom.nom@entreprise.com"></div>
+      <div class="actions" style="margin-top:16px">
+        <button class="btn btn-primary" type="submit">Envoyer la demande</button>
+        <a class="btn btn-ghost" href="connexion.html">Retour</a>
+      </div>
+    </form>
+  </div>
+  <script src="../JS/app.js"></script>
+  <script>
+    GM.loadSettings();
+    document.getElementById('f').onsubmit = async e => {
+      e.preventDefault();
+      const box = document.getElementById('msg');
+      try {
+        const r = await GM.post('../PHP/api/forgot_password.php', { email: document.getElementById('email').value });
+        box.innerHTML = `<div class="alert alert-ok">${GM.esc(r.message)}${r.dev_link ? `<br><br><strong>Mode local :</strong> <a href="${GM.esc(r.dev_link)}">Ouvrir le lien de réinitialisation</a>` : ''}</div>`;
+      } catch (ex) {
+        box.innerHTML = `<div class="alert alert-err">${GM.esc(ex.message)}</div>`;
+      }
+    };
+  </script>
+</body>
+</html>

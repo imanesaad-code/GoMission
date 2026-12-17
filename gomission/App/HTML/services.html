@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Services — GoMission</title><link rel="stylesheet" href="../CSS/global.css"></head>
+<body>
+  <header id="app-header"></header>
+  <main class="container">
+    <div class="page-head">
+      <div><h1>Gestion des services</h1><p>Directions, départements et responsables hiérarchiques</p></div>
+      <button class="btn btn-primary" id="add-btn">+ Nouveau service</button>
+    </div>
+    <div class="card"><div class="table-wrap"><table>
+      <thead><tr><th>Code</th><th>Nom</th><th>Responsable</th><th>Effectif</th><th>Description</th><th>Actions</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table></div></div>
+  </main>
+  <div class="modal-bg" id="modal"><div class="modal">
+    <h2 id="m-title">Nouveau service</h2>
+    <div class="alert alert-err" id="m-err" style="display:none"></div>
+    <form id="m-form">
+      <input type="hidden" id="s-old">
+      <div class="form-grid">
+        <div class="field"><label>Code *</label><input id="s-code" required placeholder="EX: FIN"></div>
+        <div class="field"><label>Nom *</label><input id="s-nom" required></div>
+        <div class="field full"><label>Responsable</label><select id="s-resp"></select></div>
+        <div class="field full"><label>Description</label><textarea id="s-desc"></textarea></div>
+      </div>
+      <div class="actions" style="margin-top:16px"><button class="btn btn-primary" type="submit">Enregistrer</button><button class="btn btn-ghost" type="button" id="m-close">Annuler</button></div>
+    </form>
+  </div></div>
+  <script src="../JS/app.js"></script>
+  <script>
+    let SERVICES = [], USERS = [];
+    async function load() {
+      [SERVICES, USERS] = await Promise.all([GM.services.list(), GM.users.list()]);
+      document.getElementById('s-resp').innerHTML = '<option value="">— Aucun —</option>' +
+        USERS.map(u => `<option value="${u.id}">${GM.esc(GM.fullName(u))}</option>`).join('');
+      document.getElementById('tbody').innerHTML = SERVICES.length ? SERVICES.map(s => `
+        <tr>
+          <td><strong>${GM.esc(s.code)}</strong></td>
+          <td>${GM.esc(s.nom)}</td>
+          <td>${GM.esc(s.responsableNom || '—')}</td>
+          <td><span class="badge b-info">${s.effectif}</span></td>
+          <td>${GM.esc(s.desc || '—')}</td>
+          <td class="actions">
+            <button class="btn btn-sm btn-outline" onclick="editSrv('${GM.esc(s.code)}')">Modifier</button>
+            <button class="btn btn-sm btn-danger" onclick="delSrv('${GM.esc(s.code)}')">Supprimer</button>
+          </td>
+        </tr>`).join('') : '<tr><td colspan="6" class="empty">Aucun service</td></tr>';
+    }
+    function openModal(s) {
+      GM.showErrors('m-err', []);
+      document.getElementById('m-title').textContent = s ? 'Modifier le service' : 'Nouveau service';
+      document.getElementById('s-old').value = s ? s.code : '';
+      document.getElementById('s-code').value = s ? s.code : '';
+      document.getElementById('s-nom').value = s ? s.nom : '';
+      document.getElementById('s-resp').value = s && s.responsableId ? s.responsableId : '';
+      document.getElementById('s-desc').value = s ? (s.desc||'') : '';
+      document.getElementById('modal').classList.add('open');
+    }
+    window.editSrv = code => openModal(SERVICES.find(s => s.code === code));
+    window.delSrv = async code => {
+      if (!confirm('Supprimer ce service ?')) return;
+      try { await GM.services.remove(code); GM.toast('Service supprimé', 'ok'); load(); }
+      catch (e) { GM.toast(e.message, 'err'); }
+    };
+    document.getElementById('add-btn').onclick = () => openModal(null);
+    document.getElementById('m-close').onclick = () => document.getElementById('modal').classList.remove('open');
+    document.getElementById('m-form').onsubmit = async e => {
+      e.preventDefault();
+      const oldCode = document.getElementById('s-old').value;
+      try {
+        await GM.services.save({
+          action: oldCode ? 'update' : 'create', oldCode,
+          code: document.getElementById('s-code').value,
+          nom: document.getElementById('s-nom').value,
+          responsableId: document.getElementById('s-resp').value || null,
+          desc: document.getElementById('s-desc').value
+        });
+        document.getElementById('modal').classList.remove('open');
+        GM.toast('Service enregistré', 'ok'); load();
+      } catch (ex) { GM.showErrors('m-err', [ex.message]); }
+    };
+    (async () => { if (await GM.guard(['admin'])) load(); })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Modifier un ordre de mission — GoMission</title><link rel="stylesheet" href="../CSS/global.css"></head>
+<body>
+  <header id="app-header"></header>
+  <main class="container">
+    <div class="page-head"><div><h1 id="title">Modifier l'ordre de mission</h1><p>Modification autorisée uniquement avant signature</p></div></div>
+    
+    <div class="alert alert-err" id="err" style="display:none"></div>
+    <div class="alert alert-warn" id="conf" style="display:none"></div>
+    <form id="om-form" class="card">
+      <div class="form-grid">
+        <div class="field"><label>Employé concerné *</label><select id="employeId" required></select></div>
+        <div class="field"><label>Fonction</label><input id="fonction"></div>
+        <div class="field"><label>Destination *</label><input id="destination" required placeholder="Ex : Site d'Oran"></div>
+        <div class="field"><label>Coût estimé (DA)</label><input id="cout" type="number" min="0" step="100" value="0"></div>
+        <div class="field full"><label>Motif / Objet de la mission *</label><textarea id="motif" required></textarea></div>
+        <div class="field"><label>Date de départ *</label><input id="depart" type="date" required></div>
+        <div class="field"><label>Heure de départ</label><input id="departH" type="time" value="08:00"></div>
+        <div class="field"><label>Date de retour *</label><input id="retour" type="date" required></div>
+        <div class="field"><label>Heure de retour</label><input id="retourH" type="time" value="17:00"></div>
+      </div>
+      <div class="section-title">Moyens de transport *</div>
+      <div class="form-grid">
+        <div class="field full"><label class="inline-check"><input type="checkbox" id="t-pub"> Transport public (train, avion, bus)</label></div>
+        <div class="field full"><label class="inline-check"><input type="checkbox" id="t-mis"> Véhicule de mission</label></div>
+        <div class="field"><label>Marque (véhicule mission)</label><input id="t-mis-marque"></div>
+        <div class="field"><label>Immatriculation</label><input id="t-mis-mat"></div>
+        <div class="field full"><label class="inline-check"><input type="checkbox" id="t-per"> Véhicule personnel</label></div>
+        <div class="field"><label>Marque (personnel)</label><input id="t-per-marque"></div>
+        <div class="field"><label>Immatriculation</label><input id="t-per-mat"></div>
+      </div>
+      <div class="section-title">Permis de conduire (optionnel)</div>
+      <div class="form-grid">
+        <div class="field"><label>Numéro</label><input id="pc-num"></div>
+        <div class="field"><label>Date de délivrance</label><input id="pc-date" type="date"></div>
+        <div class="field full"><label>Délivré par</label><input id="pc-delivre"></div>
+        <div class="field full"><label>Remarques</label><textarea id="remarques"></textarea></div>
+      </div>
+      <div class="actions" style="margin-top:20px">
+        <button class="btn btn-primary" type="submit" id="save-btn">Enregistrer l'ordre de mission</button>
+        <a class="btn btn-ghost" href="om.html">Annuler</a>
+      </div>
+    </form>
+
+  </main>
+  <script src="../JS/app.js"></script>
+  <script>
+    const id = Number(new URLSearchParams(location.search).get('id'));
+    async function checkConf() {
+      const empId = Number(document.getElementById('employeId').value);
+      const dep = document.getElementById('depart').value, ret = document.getElementById('retour').value;
+      const box = document.getElementById('conf');
+      if (!empId || !dep || !ret) { box.style.display = 'none'; return; }
+      const cs = await GM.missions.conflicts({ ignoreId: id, employeId: empId, depart: dep, departH: document.getElementById('departH').value, retour: ret, retourH: document.getElementById('retourH').value });
+      if (cs.length) { box.style.display = 'block'; box.innerHTML = '<strong>Conflits détectés :</strong><br>' + cs.map(GM.esc).join('<br>'); }
+      else box.style.display = 'none';
+    }
+    (async () => {
+      if (!await GM.guard(['sousdirecteur'])) return;
+      const [users, m] = await Promise.all([GM.users.list(), GM.missions.get(id)]);
+      document.getElementById('title').textContent = 'Modifier ' + m.numero;
+      const sel = document.getElementById('employeId');
+      sel.innerHTML = users.filter(u=>u.statut==='Actif').map(u => `<option value="${u.id}">${GM.esc(GM.fullName(u))} (${GM.esc(u.service||'—')})</option>`).join('');
+      sel.value = m.employeId;
+      document.getElementById('fonction').value = m.fonction;
+      document.getElementById('destination').value = m.destination;
+      document.getElementById('motif').value = m.motif;
+      document.getElementById('depart').value = m.depart;
+      document.getElementById('departH').value = m.departH;
+      document.getElementById('retour').value = m.retour;
+      document.getElementById('retourH').value = m.retourH;
+      document.getElementById('cout').value = m.cout;
+      document.getElementById('remarques').value = m.remarques;
+      document.getElementById('pc-num').value = m.pc.num;
+      document.getElementById('pc-date').value = m.pc.date;
+      document.getElementById('pc-delivre').value = m.pc.delivre;
+      document.getElementById('t-pub').checked = m.transport.public;
+      document.getElementById('t-mis').checked = m.transport.mission;
+      document.getElementById('t-mis-marque').value = m.transport.missionMarque;
+      document.getElementById('t-mis-mat').value = m.transport.missionMat;
+      document.getElementById('t-per').checked = m.transport.perso;
+      document.getElementById('t-per-marque').value = m.transport.persoMarque;
+      document.getElementById('t-per-mat').value = m.transport.persoMat;
+      ['employeId','depart','departH','retour','retourH'].forEach(k => document.getElementById(k).onchange = checkConf);
+      checkConf();
+
+      document.getElementById('om-form').onsubmit = async e => {
+        e.preventDefault();
+        GM.showErrors('err', []);
+        try {
+          await GM.missions.update({
+            id, employeId: Number(sel.value), fonction: document.getElementById('fonction').value,
+            destination: document.getElementById('destination').value, motif: document.getElementById('motif').value,
+            depart: document.getElementById('depart').value, departH: document.getElementById('departH').value,
+            retour: document.getElementById('retour').value, retourH: document.getElementById('retourH').value,
+            cout: Number(document.getElementById('cout').value) || 0, remarques: document.getElementById('remarques').value,
+            pc: { num: document.getElementById('pc-num').value, date: document.getElementById('pc-date').value, delivre: document.getElementById('pc-delivre').value },
+            transport: {
+              public: document.getElementById('t-pub').checked,
+              mission: document.getElementById('t-mis').checked, missionMarque: document.getElementById('t-mis-marque').value, missionMat: document.getElementById('t-mis-mat').value,
+              perso: document.getElementById('t-per').checked, persoMarque: document.getElementById('t-per-marque').value, persoMat: document.getElementById('t-per-mat').value
+            }
+          });
+          GM.toast('Ordre mis à jour', 'ok');
+          setTimeout(() => location.href = 'om.html', 500);
+        } catch (ex) { GM.showErrors('err', [ex.message]); }
+      };
+    })();
+  </script>
+</body>
+</html>

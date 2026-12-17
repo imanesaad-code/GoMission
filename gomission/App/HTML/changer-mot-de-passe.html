@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Changer mon mot de passe — GoMission</title>
+  <link rel="stylesheet" href="../CSS/global.css">
+  <style>body{display:flex;align-items:center;justify-content:center;padding:24px;min-height:100vh}.box{max-width:460px;width:100%;background:#fff;border:1px solid var(--border);border-radius:16px;padding:32px}</style>
+</head>
+<body>
+  <div class="box">
+    <h1 style="font-size:21px;margin-bottom:6px">Changer mon mot de passe</h1>
+    <p id="why" style="font-size:13px;color:var(--muted);margin-bottom:6px"></p>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:18px">Règles : au moins 12 caractères avec une majuscule, une minuscule, un chiffre et un caractère spécial ; sans votre nom ni votre e-mail ; différent de vos derniers mots de passe.</p>
+    <div id="msg"></div>
+    <form id="f" autocomplete="off">
+      <div class="field"><label for="cur">Mot de passe actuel</label><input id="cur" type="password" required autocomplete="current-password"></div>
+      <div class="field"><label for="p1">Nouveau mot de passe</label><input id="p1" type="password" required minlength="12" autocomplete="new-password"></div>
+      <div class="field"><label for="p2">Confirmer le nouveau mot de passe</label><input id="p2" type="password" required minlength="12" autocomplete="new-password"></div>
+      <div class="actions" style="margin-top:16px">
+        <button class="btn btn-primary" type="submit" id="btn">Enregistrer</button>
+        <button class="btn btn-ghost" type="button" id="cancel" style="display:none">Annuler</button>
+        <button class="btn btn-ghost" type="button" id="out">Déconnexion</button>
+      </div>
+    </form>
+  </div>
+  <script src="../JS/app.js"></script>
+  <script>
+    (async () => {
+      const me = await GM.guard(null, true);
+      if (!me) return;
+      const forced = me.mustChangePassword;
+      document.getElementById('why').textContent = forced
+        ? (me.pwdState === 'expired' ? 'Votre mot de passe a plus de 90 jours : vous devez le renouveler pour continuer.' : 'Pour votre sécurité, vous devez remplacer le mot de passe temporaire avant de continuer.')
+        : '';
+      if (!forced) { const c = document.getElementById('cancel'); c.style.display = ''; c.onclick = () => location.href = me.home; }
+      document.getElementById('out').onclick = () => GM.logout();
+      document.getElementById('f').onsubmit = async e => {
+        e.preventDefault();
+        const box = document.getElementById('msg');
+        const p1 = document.getElementById('p1').value, p2 = document.getElementById('p2').value;
+        if (p1 !== p2) { box.innerHTML = '<div class="alert alert-err">Les deux mots de passe ne correspondent pas.</div>'; return; }
+        document.getElementById('btn').disabled = true;
+        try {
+          const r = await GM.post('../PHP/api/change_password.php', { current: document.getElementById('cur').value, password: p1 });
+          box.innerHTML = '<div class="alert alert-ok">Mot de passe mis à jour. Redirection…</div>';
+          setTimeout(() => location.href = r.redirect, 900);
+        } catch (ex) {
+          box.innerHTML = `<div class="alert alert-err">${GM.esc(ex.message)}</div>`;
+          document.getElementById('btn').disabled = false;
+        }
+      };
+    })();
+  </script>
+</body>
+</html>

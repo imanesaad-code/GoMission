@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Administration — GoMission</title><link rel="stylesheet" href="../CSS/global.css"></head>
+<body>
+  <header id="app-header"></header>
+  <main class="container">
+    <div class="page-head"><div><h1>Tableau d'administration</h1><p>Vue globale de la plateforme, des effectifs et du journal d'audit</p></div></div>
+    <div class="kpi-grid" id="kpis"></div>
+    <div class="grid-2" style="margin-bottom:20px">
+      <div class="card"><h3>Gestion des utilisateurs</h3><p style="color:var(--muted);font-size:13px;margin:6px 0 14px">Créer des comptes, attribuer les rôles et suspendre les accès.</p><a class="btn btn-primary" href="utilisateurs.html">Gérer les utilisateurs</a></div>
+      <div class="card"><h3>Services & départements</h3><p style="color:var(--muted);font-size:13px;margin:6px 0 14px">Organigramme, codes services et responsables.</p><a class="btn btn-primary" href="services.html">Gérer les services</a></div>
+      <div class="card"><h3>Groupes de travail</h3><p style="color:var(--muted);font-size:13px;margin:6px 0 14px">Constituer des équipes pour planifier les réunions en un clic.</p><a class="btn btn-primary" href="groupes.html">Gérer les groupes</a></div>
+      <div class="card"><h3>Paramètres & identité visuelle</h3><p style="color:var(--muted);font-size:13px;margin:6px 0 14px">Logo, couleurs, en-tête officiel et mentions légales.</p><a class="btn btn-primary" href="parametres.html">Configurer la plateforme</a></div>
+    </div>
+    <div class="card">
+      <h2 style="font-size:17px;margin-bottom:12px">Journal d'audit sécurité (50 dernières actions)</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Date</th><th>Utilisateur</th><th>Action</th><th>Entité</th><th>Détails</th><th>IP</th></tr></thead>
+        <tbody id="audit-body"></tbody>
+      </table></div>
+    </div>
+  </main>
+  <script src="../JS/app.js"></script>
+  <script>
+    (async () => {
+      if (!await GM.guard(['admin'])) return;
+      const [users, services, groups, missions, logs] = await Promise.all([
+        GM.users.list(), GM.services.list(), GM.groups.list(), GM.missions.list(), GM.audit()
+      ]);
+      document.getElementById('kpis').innerHTML = `
+        <div class="kpi"><span class="label">Utilisateurs actifs</span><span class="val">${users.filter(u=>u.statut==='Actif').length} / ${users.length}</span></div>
+        <div class="kpi"><span class="label">Services</span><span class="val">${services.length}</span></div>
+        <div class="kpi"><span class="label">Groupes</span><span class="val">${groups.length}</span></div>
+        <div class="kpi"><span class="label">Ordres de mission</span><span class="val">${missions.length}</span></div>`;
+      document.getElementById('audit-body').innerHTML = logs.length ? logs.map(l => `
+        <tr>
+          <td>${GM.esc(String(l.created_at).slice(0,16))}</td>
+          <td><strong>${GM.esc(l.acteur)}</strong></td>
+          <td><span class="audit-code">${GM.esc(l.action)}</span></td>
+          <td>${GM.esc(l.entite)}${l.entite_id ? ' #'+GM.esc(l.entite_id) : ''}</td>
+          <td>${GM.esc(l.details || '—')}</td>
+          <td>${GM.esc(l.ip)}</td>
+        </tr>`).join('') : '<tr><td colspan="6" class="empty">Aucune entrée d\'audit</td></tr>';
+    })();
+  </script>
+</body>
+</html>

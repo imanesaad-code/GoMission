@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clôturer un ordre de mission — GoMission</title><link rel="stylesheet" href="../CSS/global.css"></head>
+<body>
+  <header id="app-header"></header>
+  <main class="container">
+    <div class="page-head"><div><h1 id="title">Clôturer l'ordre de mission</h1><p>Téléversez vos pièces justificatives réelles (PDF, JPG, PNG — 10 Mo max par fichier)</p></div></div>
+    <div class="card">
+      <div class="alert alert-err" id="err" style="display:none"></div>
+      <div id="info" style="margin-bottom:16px"></div>
+      <form id="c-form">
+        <div class="field"><label>Justificatifs de mission *</label><input id="files" type="file" multiple required accept=".pdf,.jpg,.jpeg,.png"></div>
+        <div class="actions" style="margin-top:18px">
+          <button class="btn btn-ok" type="submit" id="btn">Envoyer les justificatifs et clôturer</button>
+          <a class="btn btn-ghost" href="employe.html">Retour</a>
+        </div>
+      </form>
+    </div>
+  </main>
+  <script src="../JS/app.js"></script>
+  <script>
+    (async () => {
+      if (!await GM.guard(['employe'])) return;
+      const id = Number(new URLSearchParams(location.search).get('id'));
+      try {
+        const m = await GM.missions.get(id);
+        document.getElementById('title').textContent = 'Clôturer ' + m.numero;
+        document.getElementById('info').innerHTML = `<strong>${GM.esc(m.destination)}</strong> — du ${GM.fmtDate(m.depart)} au ${GM.fmtDate(m.retour)}`;
+      } catch (e) { GM.showErrors('err', [e.message]); return; }
+
+      document.getElementById('c-form').onsubmit = async e => {
+        e.preventDefault();
+        GM.showErrors('err', []);
+        const files = document.getElementById('files').files;
+        if (!files.length) { GM.showErrors('err', ['Sélectionnez au moins un fichier.']); return; }
+        const fd = new FormData();
+        fd.append('action', 'close'); fd.append('id', String(id));
+        for (const f of files) fd.append('files[]', f);
+        try {
+          await GM.missions.close(fd);
+          GM.toast('Mission clôturée avec justificatifs enregistrés', 'ok');
+          setTimeout(() => location.href = 'employe.html', 700);
+        } catch (ex) { GM.showErrors('err', [ex.message]); }
+      };
+    })();
+  </script>
+</body>
+</html>

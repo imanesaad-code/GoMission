@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ordres de mission — GoMission</title><link rel="stylesheet" href="../CSS/global.css"></head>
+<body>
+  <header id="app-header"></header>
+  <main class="container">
+    <div class="page-head">
+      <div><h1>Ordres de mission</h1><p>Suivi, modification et annulation des ordres de mission</p></div>
+      <a class="btn btn-primary" href="cr-om.html">+ Nouvel ordre de mission</a>
+    </div>
+    <div class="toolbar">
+      <input id="q" placeholder="Rechercher par numéro, employé ou destination…">
+      <select id="f-statut"><option value="">Tous les statuts</option><option value="non_traite">Non traité</option><option value="signe">Signé</option><option value="rejete">Rejeté</option><option value="annule">Annulé</option></select>
+    </div>
+    <div class="card"><div class="table-wrap"><table>
+      <thead><tr><th>N°</th><th>Employé</th><th>Destination</th><th>Période</th><th>Coût</th><th>Statut</th><th>Actions</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table></div></div>
+  </main>
+  <script src="../JS/app.js"></script>
+  <script>
+    let ALL = [];
+    function render() {
+      const q = document.getElementById('q').value.toLowerCase();
+      const s = document.getElementById('f-statut').value;
+      const list = ALL.filter(m => (!s || m.statut === s) && (!q || (m.numero+' '+m.employeNom+' '+m.destination).toLowerCase().includes(q)));
+      document.getElementById('tbody').innerHTML = list.length ? list.map(m => `
+        <tr>
+          <td><strong>${GM.esc(m.numero)}</strong></td>
+          <td>${GM.esc(m.employeNom)}</td>
+          <td>${GM.esc(m.destination)}</td>
+          <td>${GM.fmtDate(m.depart)} → ${GM.fmtDate(m.retour)}</td>
+          <td>${GM.fmtMoney(m.cout)}</td>
+          <td>${GM.statusBadge(m)}</td>
+          <td class="actions">
+            <a class="btn btn-sm btn-outline" href="cons-om.html?id=${m.id}">Consulter</a>
+            ${m.statut === 'non_traite' ? `<a class="btn btn-sm btn-ghost" href="mod-om.html?id=${m.id}">Modifier</a><button class="btn btn-sm btn-danger" onclick="cancelOm(${m.id})">Annuler</button>` : ''}
+          </td>
+        </tr>`).join('') : '<tr><td colspan="7" class="empty">Aucun ordre de mission</td></tr>';
+    }
+    async function load() { ALL = await GM.missions.list(); render(); }
+    window.cancelOm = async id => {
+      if (!confirm('Annuler cet ordre de mission ?')) return;
+      try { await GM.missions.cancel(id); GM.toast('Ordre annulé', 'ok'); load(); }
+      catch (e) { GM.toast(e.message, 'err'); }
+    };
+    ['q','f-statut'].forEach(id => document.getElementById(id).oninput = render);
+    (async () => { if (await GM.guard(['sousdirecteur'])) load(); })();
+  </script>
+</body>
+</html>

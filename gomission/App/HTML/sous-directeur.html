@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Espace Sous-Directeur — GoMission</title><link rel="stylesheet" href="../CSS/global.css"></head>
+<body>
+  <header id="app-header"></header>
+  <main class="container">
+    <div class="page-head">
+      <div><h1>Espace Sous-Directeur</h1><p>Pilotage opérationnel des ordres de mission et réunions d'équipe</p></div>
+      <div class="actions">
+        <a class="btn btn-primary" href="cr-om.html">+ Nouvel ordre de mission</a>
+        <a class="btn btn-outline" href="planification-reunion.html">+ Planifier une réunion</a>
+      </div>
+    </div>
+    <div class="kpi-grid" id="kpis"></div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="flex-between" style="margin-bottom:12px"><h3>Derniers ordres de mission</h3><a href="om.html" class="btn btn-sm btn-ghost">Tout voir</a></div>
+        <div id="recent-om"></div>
+      </div>
+      <div class="card">
+        <div class="flex-between" style="margin-bottom:12px"><h3>Prochaines réunions</h3><a href="calendrier.html" class="btn btn-sm btn-ghost">Calendrier</a></div>
+        <div id="recent-meet"></div>
+      </div>
+    </div>
+  </main>
+  <script src="../JS/app.js"></script>
+  <script>
+    (async () => {
+      if (!await GM.guard(['sousdirecteur'])) return;
+      const [ms, rs] = await Promise.all([GM.missions.list(), GM.meetings.list(true)]);
+      const activeR = rs.filter(r => !r.annule);
+      document.getElementById('kpis').innerHTML = `
+        <div class="kpi"><span class="label">Total OM</span><span class="val">${ms.length}</span></div>
+        <div class="kpi"><span class="label">En attente de signature</span><span class="val" style="color:var(--warn)">${ms.filter(m=>m.statut==='non_traite').length}</span></div>
+        <div class="kpi"><span class="label">Signés</span><span class="val" style="color:var(--ok)">${ms.filter(m=>m.statut==='signe').length}</span></div>
+        <div class="kpi"><span class="label">Réunions planifiées</span><span class="val">${activeR.length}</span></div>`;
+      document.getElementById('recent-om').innerHTML = ms.slice(0,5).map(m =>
+        `<div class="flex-between" style="padding:10px 0;border-bottom:1px solid var(--border)"><div><strong>${GM.esc(m.numero)}</strong> — ${GM.esc(m.employeNom)}<br><small style="color:var(--muted)">${GM.esc(m.destination)} (${GM.fmtDate(m.depart)})</small></div>${GM.statusBadge(m)}</div>`).join('') || '<div class="empty">Aucun ordre de mission</div>';
+      document.getElementById('recent-meet').innerHTML = activeR.slice(0,5).map(r =>
+        `<div class="flex-between" style="padding:10px 0;border-bottom:1px solid var(--border)"><div><strong>${GM.esc(r.titre)}</strong><br><small style="color:var(--muted)">${GM.fmtDate(r.date)} à ${GM.esc(r.heure)} · ${r.type==='en_ligne'?'En ligne':GM.esc(r.lieu)}</small></div><span class="badge b-info">${GM.esc(r.service)}</span></div>`).join('') || '<div class="empty">Aucune réunion</div>';
+    })();
+  </script>
+</body>
+</html>

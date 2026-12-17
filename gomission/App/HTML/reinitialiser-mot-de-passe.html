@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nouveau mot de passe — GoMission</title>
+  <link rel="stylesheet" href="../CSS/global.css">
+  <style>body{display:flex;align-items:center;justify-content:center;padding:24px}.box{max-width:440px;width:100%;background:#fff;border:1px solid var(--border);border-radius:16px;padding:32px}</style>
+</head>
+<body>
+  <div class="box">
+    <h1 style="font-size:21px;margin-bottom:6px">Définir un nouveau mot de passe</h1>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:18px">Au moins 12 caractères avec une majuscule, une minuscule, un chiffre et un caractère spécial.</p>
+    <div id="msg"></div>
+    <form id="f">
+      <div class="field"><label for="p1">Nouveau mot de passe</label><input id="p1" type="password" required minlength="12"></div>
+      <div class="field"><label for="p2">Confirmer le mot de passe</label><input id="p2" type="password" required minlength="12"></div>
+      <div class="actions" style="margin-top:16px">
+        <button class="btn btn-primary" type="submit">Enregistrer</button>
+        <a class="btn btn-ghost" href="connexion.html">Connexion</a>
+      </div>
+    </form>
+  </div>
+  <script src="../JS/app.js"></script>
+  <script>
+    GM.loadSettings();
+    const token = new URLSearchParams(location.search).get('token') || '';
+    document.getElementById('f').onsubmit = async e => {
+      e.preventDefault();
+      const p1 = document.getElementById('p1').value, p2 = document.getElementById('p2').value;
+      const box = document.getElementById('msg');
+      if (p1 !== p2) { box.innerHTML = '<div class="alert alert-err">Les deux mots de passe ne correspondent pas.</div>'; return; }
+      try {
+        await GM.post('../PHP/api/reset_password.php', { token, password: p1 });
+        box.innerHTML = '<div class="alert alert-ok">Mot de passe mis à jour ! <a href="connexion.html">Se connecter</a></div>';
+        document.getElementById('f').style.display = 'none';
+      } catch (ex) {
+        box.innerHTML = `<div class="alert alert-err">${GM.esc(ex.message)}</div>`;
+      }
+    };
+  </script>
+</body>
+</html>

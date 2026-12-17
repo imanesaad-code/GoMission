@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mes réunions — GoMission</title><link rel="stylesheet" href="../CSS/global.css"></head>
+<body>
+  <header id="app-header"></header>
+  <main class="container">
+    <div class="page-head"><div><h1>Mes réunions</h1><p>Émargement sur site, accès visioconférence et comptes-rendus</p></div></div>
+    <div id="list"></div>
+  </main>
+  <script src="../JS/app.js"></script>
+  <script>
+    let ME = null;
+    async function load() {
+      const rs = await GM.meetings.list(false);
+      document.getElementById('list').innerHTML = rs.length ? rs.map(r => {
+        const pres = r.presences && r.presences[String(ME.id)];
+        return `<div class="card" style="margin-bottom:14px">
+          <div class="flex-between">
+            <div><h3>${GM.esc(r.titre)}</h3><small style="color:var(--muted)">Organisée par ${GM.esc(r.organisateur)} · ${GM.fmtDate(r.date)} à ${GM.esc(r.heure)} (${r.duree} min)</small></div>
+            ${r.annule ? '<span class="badge b-err">Annulée</span>' : (pres ? `<span class="badge b-ok">Présent (${GM.esc(pres.mode)})</span>` : `<span class="badge b-info">${r.type==='en_ligne'?'En ligne':'Sur site'}</span>`)}
+          </div>
+          <p style="font-size:13px;margin:10px 0">${r.type==='en_ligne' ? `Lien : <a href="${GM.esc(r.lien)}" target="_blank" rel="noopener">${GM.esc(r.lien)}</a>` : `Salle : <strong>${GM.esc(r.lieu)}</strong>`}</p>
+          ${!r.annule ? `<div class="actions">
+            ${r.type==='en_ligne'
+              ? `<button class="btn btn-sm btn-primary" onclick="joinOnline(${r.id},'${GM.esc(r.lien)}')">Rejoindre la visio</button>`
+              : `<button class="btn btn-sm btn-ok" onclick="attend(${r.id},'emargement')">Émarger ma présence</button>`}
+          </div>` : ''}
+          ${r.pv ? `<div class="alert alert-ok" style="margin-top:12px"><strong>Compte-rendu :</strong> ${GM.esc(r.pv)}</div>` : ''}
+        </div>`;
+      }).join('') : '<div class="card empty">Aucune réunion programmée</div>';
+    }
+    window.attend = async (id, mode) => {
+      try { await GM.meetings.attend(id, mode); GM.toast('Présence enregistrée', 'ok'); load(); }
+      catch (e) { GM.toast(e.message, 'err'); }
+    };
+    window.joinOnline = async (id, url) => {
+      await attend(id, 'connexion en ligne');
+      window.open(url, '_blank', 'noopener');
+    };
+    (async () => { ME = await GM.guard(); if (ME) load(); })();
+  </script>
+</body>
+</html>

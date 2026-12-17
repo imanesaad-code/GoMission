@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Détail Ordre de mission — GoMission</title><link rel="stylesheet" href="../CSS/global.css"></head>
+<body>
+  <header id="app-header"></header>
+  <main class="container">
+    <div class="page-head no-print">
+      <div><h1 id="title">Ordre de mission</h1><p>Consultation officielle, justificatifs et historique</p></div>
+      <div class="actions">
+        <button class="btn btn-primary" onclick="window.print()">Imprimer / PDF</button>
+        <button class="btn btn-ghost" onclick="history.back()">Retour</button>
+      </div>
+    </div>
+    <div class="card" id="sheet"></div>
+    <div class="card no-print" id="hist-card" style="margin-top:20px;display:none">
+      <h3>Historique des actions</h3>
+      <ul class="timeline" id="hist-list"></ul>
+    </div>
+  </main>
+  <script src="../JS/app.js"></script>
+  <script>
+    (async () => {
+      const me = await GM.guard(); if (!me) return;
+      const id = Number(new URLSearchParams(location.search).get('id'));
+      try {
+        const m = await GM.missions.get(id);
+        const s = GM.getSettings();
+        document.getElementById('title').textContent = 'Ordre de mission ' + m.numero;
+        const tr = [];
+        if (m.transport.public) tr.push('Transport public');
+        if (m.transport.mission) tr.push(`Véhicule de mission (${m.transport.missionMarque||'—'} · ${m.transport.missionMat||'—'})`);
+        if (m.transport.perso) tr.push(`Véhicule personnel (${m.transport.persoMarque||'—'} · ${m.transport.persoMat||'—'})`);
+        const intro = (s.intro || '').replace('{organisme}', s.orgName || 'GoMission');
+
+        document.getElementById('sheet').innerHTML = `
+          <div class="official-header">
+            <h2>${GM.esc(s.entete || 'GoMission')}</h2>
+            <div style="font-size:18px;font-weight:700;margin-top:6px">ORDRE DE MISSION N° ${GM.esc(m.numero)}</div>
+            <div style="margin-top:6px">${GM.statusBadge(m)}</div>
+          </div>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:14px">${GM.esc(intro)}</p>
+          <div class="form-grid">
+            <div><small style="color:var(--muted)">Missionnaire</small><br><strong>${GM.esc(m.employeNom)}</strong> (${GM.esc(m.employeService||'—')})</div>
+            <div><small style="color:var(--muted)">Fonction</small><br><strong>${GM.esc(m.fonction||'—')}</strong></div>
+            <div><small style="color:var(--muted)">Destination</small><br><strong>${GM.esc(m.destination)}</strong></div>
+            <div><small style="color:var(--muted)">Coût estimé</small><br><strong>${GM.fmtMoney(m.cout)}</strong></div>
+            <div><small style="color:var(--muted)">Départ</small><br><strong>${GM.fmtDate(m.depart)} à ${GM.esc(m.departH)}</strong></div>
+            <div><small style="color:var(--muted)">Retour</small><br><strong>${GM.fmtDate(m.retour)} à ${GM.esc(m.retourH)}</strong></div>
+            <div class="full"><small style="color:var(--muted)">Motif</small><br>${GM.esc(m.motif)}</div>
+            <div class="full"><small style="color:var(--muted)">Transport</small><br>${GM.esc(tr.join(' / ') || '—')}</div>
+            ${m.remarques ? `<div class="full"><small style="color:var(--muted)">Remarques</small><br>${GM.esc(m.remarques)}</div>` : ''}
+          </div>
+          ${m.signature ? `<div class="alert alert-ok" style="margin-top:18px"><strong>Signé électroniquement par ${GM.esc(m.signature.byName)}</strong> le ${GM.esc(String(m.signature.at).slice(0,16))} — Code : <code>${GM.esc(m.signature.code)}</code></div>` : ''}
+          ${m.statut === 'rejete' ? `<div class="alert alert-err" style="margin-top:18px"><strong>Motif du rejet :</strong> ${GM.esc(m.motifRejet)}</div>` : ''}
+          ${m.justifs && m.justifs.length ? `<div class="section-title">Justificatifs joints (${m.justifs.length})</div><ul style="padding-left:18px;font-size:14px">${m.justifs.map(j => `<li><a href="../PHP/api/download.php?id=${j.id}" target="_blank" rel="noopener">${GM.esc(j.nom)}</a> (${Math.round(j.taille/1024)} Ko)</li>`).join('')}</ul>` : ''}
+          <div class="official-footer">${GM.esc(s.mention || '')}</div>`;
+
+        if (m.historique && m.historique.length) {
+          document.getElementById('hist-card').style.display = 'block';
+          document.getElementById('hist-list').innerHTML = m.historique.map(h =>
+            `<li><strong>${GM.esc(h.action)}</strong> (${GM.esc(h.nouveau_statut)}) — par ${GM.esc(h.par)}${h.commentaire ? ' : ' + GM.esc(h.commentaire) : ''}<small>${GM.esc(String(h.created_at).slice(0,16))}</small></li>`).join('');
+        }
+      } catch (e) {
+        document.getElementById('sheet').innerHTML = `<div class="alert alert-err">${GM.esc(e.message)}</div>`;
+      }
+    })();
+  </script>
+</body>
+</html>

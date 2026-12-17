@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Connexion — GoMission</title>
+  <link rel="stylesheet" href="../CSS/global.css">
+  <style>
+    body{display:flex;align-items:center;justify-content:center;padding:24px}
+    .auth-card{width:100%;max-width:440px;background:#fff;border:1px solid var(--border);border-radius:16px;padding:34px;box-shadow:0 16px 40px rgba(15,23,42,.08)}
+    .auth-head{text-align:center;margin-bottom:22px}.auth-head img{height:48px;margin-bottom:10px}.auth-head h1{font-size:22px;color:var(--dark)}.auth-head p{font-size:13px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="auth-card">
+    <div class="auth-head">
+      <a href="accueil.html"><img class="brand-logo" src="../image/logo-gomission.png" alt="GoMission"></a>
+      <h1>Connexion à GoMission</h1>
+      <p>Authentification sécurisée MySQL & session PHP</p>
+    </div>
+    <div class="alert alert-err" id="err" style="display:none"></div>
+    <form id="login-form">
+      <div class="field"><label for="email">Adresse e-mail</label><input id="email" type="email" required placeholder="prenom.nom@entreprise.com" autocomplete="username"></div>
+      <div class="field"><label for="password">Mot de passe</label><input id="password" type="password" required placeholder="••••••••" autocomplete="current-password"></div>
+      <div class="flex-between" style="margin:12px 0 18px;font-size:13px">
+        <label class="inline-check"><input type="checkbox" id="rem"> Se souvenir de moi</label>
+        <a href="mot-de-passe-oublie.html" style="color:var(--primary);text-decoration:none">Mot de passe oublié ?</a>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%" id="submit-btn">Se connecter</button>
+    </form>
+  </div>
+  <script src="../JS/app.js"></script>
+  <script>
+    GM.loadSettings();
+    document.getElementById('login-form').onsubmit = async e => {
+      e.preventDefault();
+      GM.showErrors('err', []);
+      const btn = document.getElementById('submit-btn'); btn.disabled = true;
+      try {
+        const r = await GM.login(document.getElementById('email').value, document.getElementById('password').value, document.getElementById('rem').checked);
+        location.href = r.redirect || GM.HOME[r.user.role] || 'accueil.html';
+      } catch (ex) {
+        GM.showErrors('err', [ex.message]);
+        btn.disabled = false;
+      }
+    };
+  </script>
+</body>
+</html>

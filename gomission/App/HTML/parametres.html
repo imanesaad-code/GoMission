@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paramètres — GoMission</title><link rel="stylesheet" href="../CSS/global.css"></head>
+<body>
+  <header id="app-header"></header>
+  <main class="container">
+    <div class="page-head"><div><h1>Paramètres de la plateforme</h1><p>Charte graphique, identité officielle et mentions des ordres de mission</p></div></div>
+    <div class="card">
+      <div class="alert alert-err" id="err" style="display:none"></div>
+      <form id="p-form">
+        <div class="form-grid">
+          <div class="field full"><label>Nom de l'organisme</label><input id="orgName" required></div>
+          <div class="field"><label>Couleur principale</label><input id="primary" type="color"></div>
+          <div class="field"><label>Couleur sombre</label><input id="dark" type="color"></div>
+          <div class="field"><label>Arrière-plan</label><input id="bg" type="color"></div>
+          <div class="field"><label>Logo personnalisé (PNG/JPG)</label><input id="logo-file" type="file" accept="image/png,image/jpeg,image/webp"></div>
+          <div class="field full"><label>En-tête officiel des documents</label><input id="entete"></div>
+          <div class="field full"><label>Phrase d'introduction ({organisme} sera remplacé)</label><input id="intro"></div>
+          <div class="field full"><label>Mention légale en pied de page</label><textarea id="mention"></textarea></div>
+        </div>
+        <div class="actions" style="margin-top:18px"><button class="btn btn-primary" type="submit">Enregistrer les paramètres</button></div>
+      </form>
+    </div>
+  </main>
+  <script src="../JS/app.js"></script>
+  <script>
+    let logoData = '';
+    document.getElementById('logo-file').onchange = e => {
+      const f = e.target.files[0]; if (!f) return;
+      if (f.size > 500 * 1024) { GM.showErrors('err', ['Logo trop lourd : 500 Ko maximum.']); e.target.value = ''; return; }
+      GM.showErrors('err', []);
+      const r = new FileReader(); r.onload = () => { logoData = r.result; }; r.readAsDataURL(f);
+    };
+    (async () => {
+      if (!await GM.guard(['admin'])) return;
+      const s = GM.getSettings();
+      ['orgName','primary','dark','bg','entete','intro','mention'].forEach(k => {
+        if (s[k]) document.getElementById(k).value = s[k];
+      });
+      logoData = s.logo || '';
+      document.getElementById('p-form').onsubmit = async e => {
+        e.preventDefault();
+        GM.showErrors('err', []);
+        const payload = {
+          orgName: document.getElementById('orgName').value,
+          primary: document.getElementById('primary').value,
+          dark: document.getElementById('dark').value,
+          bg: document.getElementById('bg').value,
+          entete: document.getElementById('entete').value,
+          intro: document.getElementById('intro').value,
+          mention: document.getElementById('mention').value,
+          logo: logoData
+        };
+        try {
+          await GM.settings.save(payload);
+          GM.applySettings(payload);
+          GM.toast('Paramètres enregistrés en base de données', 'ok');
+        } catch (ex) { GM.showErrors('err', [ex.message]); }
+      };
+    })();
+  </script>
+</body>
+</html>
